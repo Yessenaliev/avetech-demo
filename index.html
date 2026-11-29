@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>AveTech — цифровые решения для бизнеса и государства</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;500;700&display=swap">
+<style>
+:root{--night:#060a1c;--stone:#f4efe4;--mute:#a9b4da;--acc:255 198 92}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{color:var(--stone);font:300 18px/1.55 Geologica,system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;height:100lvh;background:url(night.jpg) 60% 100%/cover no-repeat;will-change:transform}
+.shade{position:fixed;inset:0;height:100lvh;background:linear-gradient(90deg,rgba(6,10,28,.95) 0%,rgba(6,10,28,.76) 40%,rgba(6,10,28,.52) 70%,rgba(6,10,28,.72) 100%),linear-gradient(rgba(6,10,28,.72),rgba(6,10,28,.4) 45%,rgba(6,10,28,.82))}
+html.clean .bg{display:none}
+html.clean .shade{background:radial-gradient(70vmax 70vmax at 60% 45%,#182660,#060a1c 70%)}
+/* мягкий свет цвета текущей формы */
+.aura{position:fixed;left:58%;top:50%;width:90vmin;height:90vmin;margin:-45vmin;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--acc)/.17),rgb(var(--acc)/0))}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block}
+.scrim{display:none;position:fixed;z-index:1;left:0;right:0;bottom:0;height:66vh;pointer-events:none;background:linear-gradient(rgba(6,10,28,0),rgba(6,10,28,.9) 34%,rgba(6,10,28,.97))}
+header{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;min-height:76px;padding:20px clamp(18px,5vw,72px);pointer-events:none}
+.logo{font-weight:700;letter-spacing:.34em;font-size:15px}
+.brand{display:grid;gap:3px}
+.draft{font-size:12px;color:var(--mute)}
+.count{display:flex;align-items:center;gap:10px;font-size:14.5px;border-radius:99px;padding:8px 18px;background:rgba(10,16,42,.7);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.5)}
+.count i{width:8px;height:8px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 12px rgb(var(--acc))}
+.count b{font-weight:500}
+.count.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.09)}}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid rgb(var(--acc));outline-offset:4px}
+main{position:relative;z-index:2;pointer-events:none}
+.ch{height:132vh;height:132svh}
+
+/* экран: слева крупный текст, в середине организм, справа возможности */
+.scene{position:fixed;inset:0;height:100vh;height:100svh;visibility:hidden}
+.txt{position:absolute;left:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);width:min(470px,34vw);text-shadow:0 2px 24px rgba(6,10,28,.95)}
+.scene.hero .txt{width:min(640px,46vw)}
+h1,h2{font-weight:200;letter-spacing:-.035em;line-height:1.06}
+h1{font-size:clamp(40px,min(5.3vw,9.6vh),84px)}
+h2{font-size:clamp(32px,min(3.9vw,8vh),64px)}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.say{margin-top:24px;font-size:clamp(17px,1.4vw,21px);line-height:1.62;color:#dfe4fb;max-width:38ch}
+.out{display:inline-block;margin-top:24px;pointer-events:auto;color:rgb(var(--acc));font-weight:500;text-underline-offset:6px}
+.cue{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--mute);font-size:15px}
+.cue i{width:22px;height:34px;border:1.5px solid var(--mute);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:rgb(var(--acc));animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-3px)}40%{opacity:1}100%{opacity:0;transform:translateY(11px)}}
+
+/* возможности: к каждой организм протягивает поток */
+.pods{position:absolute;right:clamp(28px,4.4vw,72px);top:50%;transform:translateY(-50%);width:clamp(240px,21vw,330px);display:grid;gap:clamp(26px,7.5vh,70px)}
+.pod{position:relative;display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0 2px 26px;font-weight:300;font-size:clamp(17px,1.35vw,21px);line-height:1.38;text-shadow:0 2px 18px #060a1c,0 0 6px #060a1c;will-change:transform,opacity,filter}
+.pods .pod:nth-child(odd){margin-left:-26px}
+button.pod{cursor:pointer;pointer-events:auto}
+.node{position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:50%;border:1.5px solid rgb(var(--acc));box-shadow:0 0 14px 2px rgb(var(--acc)/.65),inset 0 0 6px rgb(var(--acc)/.7);transition:transform .3s,background .3s}
+.pod small{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:13px;font-weight:500;line-height:1;color:var(--mute);border-radius:99px;padding:7px 13px 7px 11px;background:rgba(10,16,42,.72);box-shadow:inset 0 0 0 1px rgba(244,239,228,.2);transition:color .25s,background .25s,box-shadow .25s}
+.pod small::before{content:"+";font-size:17px;line-height:.7;color:rgb(var(--acc))}
+.pod small::after{content:"В проект"}
+button.pod:hover .node{transform:scale(1.5)}
+button.pod:hover small{color:var(--stone);box-shadow:inset 0 0 0 1px rgb(var(--acc))}
+.pod[aria-pressed=true] .node{background:rgb(var(--acc));transform:scale(1.25)}
+.pod[aria-pressed=true] small{background:rgb(var(--acc));color:var(--night);box-shadow:none}
+.pod[aria-pressed=true] small::before{content:"✓";font-size:13px;color:var(--night)}
+.pod[aria-pressed=true] small::after{content:"В проекте"}
+
+/* где я: подпись под организмом и тонкая линия пути */
+.dock{position:fixed;z-index:3;left:58.5%;bottom:30px;width:230px;margin-left:-115px;text-align:center;pointer-events:none}
+.dock span{display:block;font-size:14.5px;font-weight:500;min-height:23px;margin-bottom:10px}
+.dock div{height:2px;background:rgba(244,239,228,.18);border-radius:2px}
+.dock i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:rgb(var(--acc));box-shadow:0 0 10px rgb(var(--acc))}
+
+/* последний экран */
+.make{min-height:100vh;min-height:100svh;padding:48vh clamp(18px,5vw,72px) 48px;pointer-events:auto;text-align:center}
+.make .sub{color:#d6dcf6;max-width:64ch;margin:14px auto 30px}
+.bar{max-width:760px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(10,16,42,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.45),0 0 60px rgb(var(--acc)/.2);transition:box-shadow .35s}
+.bar:focus-within{box-shadow:inset 0 0 0 1.5px rgb(var(--acc)),0 0 90px rgb(var(--acc)/.36)}
+.bar input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 22px;font-size:clamp(17px,1.6vw,22px)}
+.btn{border:0;cursor:pointer;border-radius:99px;padding:15px 28px;font-weight:500;color:var(--night);background:rgb(var(--acc))}
+.hint{color:var(--mute);font-size:14.5px;margin:16px 0 14px;min-height:22px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:960px;margin:0 auto}
+.chip{cursor:pointer;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:11px 19px;font-size:15px;background:rgba(10,16,42,.66);box-shadow:inset 0 0 0 1px rgba(244,239,228,.22);transition:box-shadow .25s,background .25s}
+.chip i{width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgb(var(--c))}
+.chip:hover{box-shadow:inset 0 0 0 1px rgb(var(--c))}
+.chip[aria-pressed=true]{background:rgb(var(--c)/.24);box-shadow:inset 0 0 0 1.5px rgb(var(--c)),0 0 26px rgb(var(--c)/.35)}
+.plan{max-width:1160px;margin:46px auto 0;text-align:left}
+.plan h3{font-weight:200;font-size:clamp(27px,2.7vw,40px);letter-spacing:-.02em;text-align:center;margin-bottom:24px}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.part{flex:1 1 280px;max-width:380px;border-radius:22px;padding:20px;background:linear-gradient(180deg,rgb(var(--c)/.17),rgba(10,16,42,.9) 58%);box-shadow:inset 0 1px 0 rgb(var(--c)/.85);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.part.fresh-no{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.part b{display:block;font-weight:500;font-size:18px}
+.part span{display:block;color:#c3cbef;font-size:14.5px;margin:3px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{cursor:pointer;border:0;border-radius:99px;padding:7px 13px;font-size:13.5px;text-align:left;background:rgba(244,239,228,.07);box-shadow:inset 0 0 0 1px rgba(244,239,228,.2)}
+.tag[aria-pressed=true]{background:var(--stone);color:var(--night);box-shadow:none}
+.aiqbox{max-width:760px;margin:16px auto 0;text-align:center;border-radius:16px;padding:14px 18px;font-size:15px;background:rgba(82,184,255,.16)}
+.send{text-align:center;margin-top:28px}
+.send .btn{display:inline-block;padding:17px 54px;font-size:18px;text-decoration:none}
+.direct{margin-top:22px;font-size:15.5px}
+.direct a{color:rgb(var(--acc));font-weight:500;text-underline-offset:6px}
+.note{margin-top:12px;color:rgb(var(--acc));font-size:14.5px;min-height:20px}
+footer{color:var(--mute);font-size:14px;margin-top:48px}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .scrim{display:block}
+  .shade{background:linear-gradient(rgba(6,10,28,.55),rgba(6,10,28,.82))}
+  .aura{left:50%;top:28%}
+  .scene{display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 20px}
+  .txt,.scene.hero .txt,.pods{position:static;transform:none;width:auto}
+  .say{margin-top:10px;font-size:15.5px;line-height:1.48}
+  h1{font-size:clamp(31px,9vw,48px)}h2{font-size:clamp(27px,7.8vw,40px)}
+  .cue{margin-top:18px}.out{margin-top:12px}
+  .pods{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .pods .pod:nth-child(odd){margin-left:0}
+  .pod{width:auto;max-width:100%;font-size:13.5px;line-height:1.3;border-radius:14px;padding:8px 13px 8px 30px;background:rgba(10,16,42,.82);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.4);text-shadow:none}
+  .pod .node{left:12px;top:12px;width:8px;height:8px}
+  .pod small{display:none}
+  .pod[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px rgb(var(--acc));background:rgb(var(--acc)/.22)}
+  .pod br{display:none}
+  button.pod::after{content:"+";margin-left:9px;font-size:17px;line-height:0;font-weight:500;color:rgb(var(--acc))}
+  button.pod[aria-pressed=true]::after{content:"✓";font-size:14px}
+  .dock{display:none}
+  .make{padding-top:38vh}
+  .bar{border-radius:22px;flex-wrap:wrap}
+  .bar input{flex:1 1 100%;padding:12px 14px}
+  .bar .btn{flex:1}
+  .chip{padding:9px 14px;font-size:14px}
+}
+@media (max-width:860px) and (max-height:640px){.say{display:none}}
+@media (prefers-reduced-motion:reduce){.cue i::after,.count.bump,.part{animation:none}.cue i::after{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="shade"></div><div class="aura" id="aura"></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<header><span class="brand"><span class="logo">AVETECH</span><span class="draft">Черновик на согласовании</span></span><span class="count" id="count" role="status" hidden><i></i><span>В проекте: <b>0</b></span></span></header>
+<main id="main"></main>
+<div class="dock" id="dock" aria-hidden="true"><span></span><div><i></i></div></div>
+<script src="content.js"></script>
+<script src="organism.js"></script>
+<script>
+(() => {
+const A = window.AV, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+if (params.get('bg') === 'clean') document.documentElement.classList.add('clean');
+
+const PAGES = [
+  { shape: 'arch', nav: 'AveTech', h: 'Цифровые решения для бизнеса и государства', say: 'AveTech автоматизирует работу, разрабатывает приложения и сайты, внедряет искусственный интеллект и поставляет оборудование.', list: [] },
+  { shape: 'net', nav: 'Искусственный интеллект', dir: 'ai', h: 'Внедряем искусственный интеллект', say: 'Он берёт на себя повторяющуюся работу и помогает быстрее принимать решения.', list: ['Разбирает заявки, готовит проверки и отчёты', 'Отвечает по вашим документам и регламентам', 'Следит за стройкой и производством по видео'] },
+  { shape: 'globe', nav: 'Государству и корпорациям', dir: 'enterprise', h: 'Строим системы для государства и крупных компаний', say: 'Для задач, где важны надёжность, безопасность и тысячи пользователей.', list: ['Порталы и информационные системы', 'Ситуационные центры и «умный город»', 'Кибербезопасность с первого дня проекта'] },
+  { shape: 'app', nav: 'Разработка', dir: 'dev', h: 'Делаем приложения, сайты и платформы', say: 'От идеи до работающего продукта. После запуска поддерживаем и развиваем его.', list: ['Сервисы с личными кабинетами и оплатой', 'Приложения для iOS и Android', 'Сайты и лендинги'] },
+  { shape: 'racks', nav: 'Инфраструктура', dir: 'infra', h: 'Поставляем оборудование и строим инфраструктуру', say: 'От одного кабинета до дата-центра: подбираем, поставляем, настраиваем и обслуживаем.', list: ['Серверы, хранение данных и сети', 'Дата-центры, энергетика и охлаждение', 'Рабочие места, залы и лаборатории под ключ'] },
+  { shape: 'growth', nav: 'Стартапы', dir: 'ventures', h: 'Помогаем запускать новые продукты', say: 'Для основателей, инвесторов и компаний, которые открывают новое направление.', list: ['Первая версия, которую можно показать клиентам', 'Берём на себя техническую часть и команду', 'Готовим демо и презентацию для инвесторов'] },
+  { shape: 'school', nav: 'Академия', dir: 'academy', h: 'Обучаем команды', say: 'Учим руководителей и сотрудников работать с искусственным интеллектом и цифровыми инструментами.', list: ['Практика на задачах вашей организации', 'Программы на казахском и русском', 'Курсы для руководителей и госслужащих'] },
+  { shape: 'orbit', nav: 'Лаборатория будущего', dir: 'lab', h: 'Исследуем большие задачи', say: 'Это направление открыто для партнёров из разных стран.', list: ['Города будущего, продовольствие и агротех', 'Энергия, вода и здоровье', 'Роботы и спутниковые данные'] },
+  { shape: 'tower', nav: 'AIQurylys', h: 'AIQurylys: наша платформа для стройки', say: A.aiq.line, list: ['Считает себестоимость по чертежам', 'Помогает контролировать ход строительства'], link: true }
+];
+const LAST = PAGES.length;                 /* последний экран: конструктор */
+const DIR_SHAPE = { ai: 'net', enterprise: 'globe', dev: 'app', infra: 'racks', ventures: 'growth', academy: 'school', lab: 'orbit' };
+const ACC = window.Organism.accent;
+const rgb = shape => ACC[shape].map(v => Math.round(v * 255)).join(' ');
+const words = s => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+
+$('#main').innerHTML = PAGES.map((p, i) => `<section class="ch" id="ch${i}"><div class="scene${i ? '' : ' hero'}"><div class="txt">${i ? `<h2>${words(p.h)}</h2>` : `<h1>${words(p.h)}</h1>`}<p class="say fx">${p.say}</p>${p.link ? '<a class="out fx" href="https://ai-qurylys.kz" target="_blank" rel="noopener">Открыть сайт ai-qurylys.kz</a>' : ''}${i ? '' : '<p class="cue fx"><i></i>Листайте вниз</p>'}</div>${p.list.length ? `<div class="pods">${p.list.map(x => p.dir ? `<button type="button" class="pod" data-dir="${p.dir}" data-t="${x}" aria-pressed="false"><i class="node"></i>${x}<br><small></small></button>` : `<div class="pod"><i class="node"></i>${x}</div>`).join('')}</div>` : ''}</div></section>`).join('') + `
+<section class="make" id="make">
+  <h2>Расскажите, что нужно сделать</h2><p class="sub">Начните печатать, и организм наверху сложится в ваше слово. Нажмите «Подобрать», и он примет форму вашего проекта.</p>
+  <form class="bar" id="cmd"><input id="q" aria-label="Ваша задача" placeholder="Например: приложение для клиентов" autocomplete="off"><button class="btn">Подобрать</button></form>
+  <p class="hint" id="hint">Или выберите, что нужно. Можно несколько.</p>
+  <div class="chips" id="chips"></div>
+  <p class="direct" id="directBox" hidden><a id="direct" target="_blank" rel="noopener">Или сразу напишите нам в WhatsApp</a></p>
+  <div class="plan" id="plan" hidden><h3>Ваш проект</h3><div class="parts" id="body" aria-live="polite"></div><div id="aiq"></div><div class="send"><a class="btn" id="send" target="_blank" rel="noopener" role="button" tabindex="0">Отправить в WhatsApp</a><p class="note" id="note" role="status"></p></div></div>
+  <footer>ТОО «AveTech», Астана</footer>
+</section>`;
+
+/* ---------- конструктор ---------- */
+const TASKS = [['Внедрить искусственный интеллект', 'ai'], ['Построить систему для государства или корпорации', 'enterprise'], ['Создать приложение, платформу или сайт', 'dev'], ['Получить оборудование или дата-центр', 'infra'], ['Запустить стартап', 'ventures'], ['Обучить команду', 'academy'], ['Взяться за большую задачу вместе', 'lab']];
+/* простой подбор по словам: это не искусственный интеллект */
+const WORDS = {
+  ai: /(^|\s)ии($|\s|-)|искусствен|нейро|агент|распозна|зрени|прогноз|чат-?бот|(^|\s)бот/, enterprise: /государ|ведомств|акимат|министер|корпорац|холдинг|умный город|кибер|безопасн|тендер|двойник|ситуацион/,
+  dev: /приложен|платформ|сайт|разработ|кабинет|saas|игр|тренаж|датчик|crm|срм|сервис/, infra: /сервер|сет(ь|и|ей)|дата-?центр|оборудован|облак|постав|охлажден|энергет/,
+  ventures: /стартап|инвест|идея|идею|прототип|венчур|(^|\s)mvp/, academy: /обуч|курс|семинар|навык|академ|команду научить/, lab: /будущ|агро|фермер|теплиц|вод[аыу]($|\s)|здоров|медиц|робот|космос|спутник/ };
+const BUILD = /строит|стройк|смет|себестоим|прораб|подрядч|чертеж|чертёж/;
+const chosen = new Map(); let typed = '', liveWord = '', wordDue = 0, wantWord = '', known = new Set();
+const env = { mx: -9999, my: -9999, tilt: 0, excite: 0, alpha: 1, past: 0, anchors: new Float32Array(6), reach: [0, 0, 0], hot: [0, 0, 0] };
+const excite = v => { env.excite = Math.min(1.4, env.excite + v) };
+const dropWord = () => { liveWord = wantWord = ''; wordDue = 0 };
+$('#chips').innerHTML = TASKS.map(([t, id]) => `<button type="button" class="chip" data-id="${id}" style="--c:${rgb(DIR_SHAPE[id])}" aria-pressed="false"><i></i>${t}</button>`).join('');
+$$('.chip').forEach(b => b.addEventListener('click', () => { const id = b.dataset.id; chosen.has(id) ? chosen.delete(id) : chosen.set(id, new Set()); dropWord(); excite(.5); render() }));
+/* возможность из раздела сразу попадает в проект */
+$$('button.pod').forEach(b => {
+  b.addEventListener('click', () => {
+    const id = b.dataset.dir, t = b.dataset.t, set = chosen.get(id);
+    if (set && set.has(t)) { set.delete(t); if (!set.size) chosen.delete(id) } else if (set) set.add(t); else chosen.set(id, new Set([t]));
+    excite(.7); render();
+  });
+});
+/* пока человек печатает, организм складывается в последнее слово */
+$('#q').addEventListener('input', () => { excite(.16); const w = $('#q').value.trim().split(' ').pop() || ''; wantWord = w.slice(0, 12).toUpperCase(); wordDue = performance.now() + 420 });
+$('#cmd').addEventListener('submit', e => {
+  e.preventDefault(); typed = $('#q').value.trim(); if (!typed) return;
+  const t = ' ' + typed.toLowerCase() + ' ', found = Object.keys(WORDS).filter(k => WORDS[k].test(t));
+  found.forEach(id => { if (!chosen.has(id)) chosen.set(id, new Set()) });
+  $('#hint').textContent = found.length ? 'Подобрали по словам вашей задачи. Лишнее можно снять.' : BUILD.test(t) ? 'Это задача о стройке. Посмотрите AIQurylys ниже.' : 'По словам направление не подобралось. Выберите вариант ниже, задача сохранена.';
+  if (found.length) dropWord();
+  excite(.8); render();
+});
+let lastCount = 0;
+function render() {
+  $$('.chip').forEach(b => b.setAttribute('aria-pressed', chosen.has(b.dataset.id)));
+  queueMicrotask(updateSend);
+  $$('button.pod').forEach(b => b.setAttribute('aria-pressed', !!chosen.get(b.dataset.dir)?.has(b.dataset.t)));
+  let html = typed ? '<div class="part" data-id="task" style="--c:255 198 92"><b>Задача</b><span></span></div>' : '';
+  for (const [id, set] of chosen) {
+    const d = A.dirs.find(x => x.id === id), all = [...new Set([...set, ...d.s])];
+    html += `<div class="part" data-id="${id}" style="--c:${rgb(DIR_SHAPE[id])}"><b>${d.name}</b><span>${d.promise}</span><div class="tags">${all.map(s => `<button type="button" class="tag" data-id="${id}" data-s="${s}" aria-pressed="${set.has(s)}">${s}</button>`).join('')}</div></div>`;
+  }
+  const body = $('#body'); body.innerHTML = html;
+  /* появляются плавно только новые части проекта */
+  const now = new Set();
+  body.querySelectorAll('.part').forEach(el => { if (known.has(el.dataset.id)) el.classList.add('fresh-no'); now.add(el.dataset.id) }); known = now;
+  const task = body.querySelector('[data-id=task] span'); if (task) task.textContent = typed;
+  body.querySelectorAll('.tag').forEach(b => b.addEventListener('click', () => { const set = chosen.get(b.dataset.id); set.has(b.dataset.s) ? set.delete(b.dataset.s) : set.add(b.dataset.s); b.setAttribute('aria-pressed', set.has(b.dataset.s)); excite(.4); counter(); updateSend(); $$('button.pod').forEach(p => p.setAttribute('aria-pressed', !!chosen.get(p.dataset.dir)?.has(p.dataset.t))) }));
+  $('#aiq').innerHTML = BUILD.test(typed.toLowerCase()) ? `<div class="aiqbox">${A.aiq.line} <a href="https://ai-qurylys.kz" target="_blank" rel="noopener">Открыть ai-qurylys.kz</a></div>` : '';
+  $('#plan').hidden = !chosen.size && !typed; $('#note').textContent = '';
+  counter();
+}
+function counter() {
+  let n = 0; for (const set of chosen.values()) n += Math.max(1, set.size);
+  const el = $('#count'); el.hidden = !n; el.querySelector('b').textContent = n;
+  if (n > lastCount) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump') }
+  lastCount = n;
+}
+/* заявка уходит через WhatsApp: открывается чат с готовым текстом, отправляет его сам посетитель */
+function waNumber() { let n = String(A.whatsapp || '').replace(/\D/g, ''); if (n.length === 11 && n[0] === '8') n = '7' + n.slice(1); return n.length >= 10 ? n : '' }
+function requestText() {
+  const task = $('#q').value.trim() || typed, lines = ['Здравствуйте! Пишу с сайта AveTech.'];
+  if (task) lines.push('Задача: ' + task);
+  if (chosen.size) { lines.push('Что нужно:'); for (const [id, set] of chosen) lines.push('• ' + A.dirs.find(x => x.id === id).name + (set.size ? ': ' + [...set].join('; ') : '')) }
+  return lines.join('\n');
+}
+function updateSend() {
+  const n = waNumber(), url = n ? `https://wa.me/${n}?text=${encodeURIComponent(requestText())}` : '';
+  for (const el of [$('#send'), $('#direct')]) url ? el.setAttribute('href', url) : el.removeAttribute('href');
+  $('#directBox').hidden = !n || !$('#plan').hidden;
+}
+$('#q').addEventListener('input', updateSend);
+$('#send').addEventListener('click', () => { excite(1.2); updateSend(); $('#note').textContent = waNumber() ? 'Открываем WhatsApp. Проверьте текст и отправьте его там.' : A.noIntake });
+$('#send').addEventListener('keydown', e => { if (!e.currentTarget.hasAttribute('href') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.currentTarget.click() } });
+if (innerWidth <= 560) $('#q').placeholder = 'Опишите задачу';
+render();
+
+/* ---------- организм и прокрутка ---------- */
+const canvas = $('#c'), org = window.Organism(canvas, { reduce });
+let W = 0, H = 0, chapterH = 1, lastTime = 0, shown = -1, lastW = 0, lastH = 0;
+const mouse = { x: -9999, y: -9999, nx: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.nx = e.clientX / innerWidth - .5 }, { passive: true });
+addEventListener('pointerup', e => { if (e.pointerType === 'touch') mouse.x = mouse.y = -9999 });
+document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999 });
+function size() { W = innerWidth; H = canvas.clientHeight; org.resize(W, H) }
+/* где на экране стоит организм на каждом экране страницы */
+function scene(i) {
+  const phone = W <= 860;
+  if (i < LAST) {
+    if (phone) { const tall = PAGES[i].list.length > 0; return [{ shape: PAGES[i].shape, cx: W * .5, cy: H * (tall ? .25 : .28), scale: Math.min(W * .31, H * (tall ? .15 : .175)) }] }
+    return [{ shape: PAGES[i].shape, cx: W * (i ? .585 : .73), cy: H * .49, scale: i ? Math.min(W * (W < 1200 ? .132 : .155), H * .31) :Math.min(W * .19, H * .33) }];
+  }
+  const y = H * (phone ? .21 : .24);
+  const word = text => [{ shape: 'word', text, final: true, cx: W * .5, cy: y, scale: Math.min(W * (phone ? .42 : .3), H * (phone ? .2 : .62), text.length * (phone ? 24 : 48) + 60) }];
+  if (liveWord) return word(liveWord);
+  if (!chosen.size) return word('AVETECH');
+  /* организм делится и принимает форму каждого выбранного направления */
+  const ids = [...chosen.keys()], n = ids.length, perRow = phone ? Math.min(n, 4) : n, rows = Math.ceil(n / perRow);
+  return ids.map((id, k) => { const row = Math.floor(k / perRow), inRow = Math.min(perRow, n - row * perRow), cw = Math.min(W * .94 / perRow, H * .34), s = Math.min(cw * .38, H * (rows > 1 ? .075 : .14));
+    return { shape: DIR_SHAPE[id], final: true, cx: W / 2 + (k % perRow - (inRow - 1) / 2) * cw, cy: y + (row - (rows - 1) / 2) * s * 2.4, scale: s } });
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = v => v * v * (3 - 2 * v);
+const at = params.get('at'), forced = at === null ? null : +at;
+/* показ догоняет прокрутку мягко: с разгоном и торможением, без рывков колеса мыши */
+let pos = null, vel = 0;
+function follow(target, dt) {
+  if (pos === null || reduce || forced !== null) { pos = target; vel = 0; return }
+  const k = .115, h = dt / 3;
+  for (let s = 0; s < 3; s++) { vel += (k * k * (target - pos) - 2 * k * vel) * h; pos += vel * h }
+}
+const scenes = $$('.ch .scene').map(el => ({ el, words: [...el.querySelectorAll('.w')], fx: [...el.querySelectorAll('.fx')], pods: [...el.querySelectorAll('.pod')], on: null }));
+/* появление и уход одного элемента: чёткость, сдвиг и прозрачность идут вместе */
+function show(el, inn, out, dx, dy) {
+  const a = smooth(clamp(inn, 0, 1)), b = smooth(clamp(out, 0, 1)), o = a * (1 - b), soft = 1 - o;
+  /* если ничего не изменилось, страницу не трогаем */
+  const key = ((a * 500 | 0) * 1000 + (b * 500 | 0)) * 10 + (dx ? 1 : 0);
+  if (el._key === key) return el._o;
+  el._key = key; el._o = o;
+  el.style.opacity = o.toFixed(3);
+  el.style.transform = reduce ? '' : `translate3d(${(((1 - a) - b) * dx).toFixed(1)}px,${(((1 - a) - b) * dy).toFixed(1)}px,0)`;
+  el.style.filter = reduce || soft < .02 ? '' : `blur(${(soft * 11).toFixed(1)}px)`;
+  return o;
+}
+function drawScenes(p) {
+  const reach = [0, 0, 0]; let anchorsOf = null;
+  const near = Math.round(p), phone = W <= 860;
+  scenes.forEach((s, k) => {
+    const d = p - k, on = Math.abs(d) < .56;
+    if (on !== s.on) { s.on = on; s.el.style.visibility = on ? 'visible' : 'hidden' }
+    if (!on) return;
+    const n = s.words.length;
+    s.words.forEach((w, j) => { const g = n > 1 ? j / (n - 1) * .13 : 0; show(w, (d + .53 - g) / .25, (d - .13 - g) / .25, 0, 38) });
+    s.fx.forEach((el, j) => show(el, (d + .43 - j * .04) / .27, (d - .2 - j * .02) / .27, 0, 28));
+    s.pods.forEach((el, j) => {
+      const o = show(el, (d + .44 - j * .07) / .28, (d - .17 - j * .04) / .27, phone ? 0 : 70, phone ? 22 : 0);
+      el.style.pointerEvents = o > .6 ? '' : 'none';
+    });
+    if (k === near && s.pods.length) anchorsOf = s;
+  });
+  /* концы потоков берутся прямо с точек на экране */
+  if (anchorsOf && !phone) {
+    const close = smooth(clamp((.34 - Math.abs(p - near)) / .24, 0, 1));
+    anchorsOf.pods.forEach((el, j) => {
+      /* координаты перечитываются, только когда пункт сдвинулся или изменился размер окна */
+      const stamp = el._key + ':' + W + ':' + H;
+      if (el._stamp !== stamp) { const r = el.querySelector('.node').getBoundingClientRect(); el._stamp = stamp; el._x = r.left + r.width / 2; el._y = r.top + r.height / 2 }
+      env.anchors[j * 2] = el._x; env.anchors[j * 2 + 1] = el._y; reach[j] = close * el._o;
+    });
+  }
+  return { reach, active: anchorsOf };
+}
+const dockName = $('#dock span'), dockLine = $('#dock i'), root = document.documentElement.style;
+let lastTone = '';
+function tick(dt, scrollPos) {
+  const raw = scrollPos / chapterH;
+  follow(clamp(raw, 0, LAST), dt);
+  const p = clamp(pos, 0, LAST), i = Math.min(Math.floor(p), LAST - 1), f = p - i, mix = clamp((f - .1) / .8, 0, 1);
+  const past = Math.max(0, raw - LAST) * chapterH;
+  env.excite = Math.max(0, Math.min(1.4, env.excite + Math.abs(vel) * dt * 1.1) - .016 * dt);
+  env.tilt += (mouse.nx * .9 - env.tilt) * .04 * dt;
+  env.mx = mouse.x; env.my = mouse.y;
+  const near = Math.round(p);
+  env.alpha = near === LAST ? clamp(1 - past / (H * .45), .1, 1) : 1;
+  env.past = past;
+  if (wordDue && performance.now() > wordDue) { liveWord = wantWord; wordDue = 0 }
+  const { reach, active } = drawScenes(p);
+  for (let j = 0; j < 3; j++) {
+    env.reach[j] += (reach[j] - env.reach[j]) * (forced !== null ? 1 : Math.min(1, .09 * dt));
+    const el = active && active.pods[j], hot = el && (el.matches(':hover') || el.matches(':focus-visible')) ? 1 : el && el.getAttribute('aria-pressed') === 'true' ? .6 : 0;
+    env.hot[j] += (hot - env.hot[j]) * Math.min(1, .12 * dt);
+  }
+  const from = scene(i), to = scene(i + 1);
+  org.step(dt, from, to, mix, env);
+  /* весь интерфейс перетекает в цвет текущей формы */
+  const m = smooth(mix), ca = ACC[from[0].final ? 'word' : from[0].shape], cb = ACC[to[0].final ? 'word' : to[0].shape];
+  const tone = ca.map((v, k) => Math.round((v + (cb[k] - v) * m) * 255)).join(' ');
+  if (tone !== lastTone) { lastTone = tone; root.setProperty('--acc', tone) }
+  const away = clamp((p - (LAST - 1)), 0, 1);
+  dockLine.style.transform = `scaleX(${(p / LAST).toFixed(4)})`;
+  $('#dock').style.opacity = (clamp(p * 1.6 - .2, 0, 1) * (1 - away)).toFixed(2);
+  if (near !== shown) { shown = near; dockName.textContent = near < LAST ? PAGES[near].nav : 'Ваш проект' }
+  dockName.style.opacity = clamp(1 - Math.abs(p - near) * 2.1, 0, 1).toFixed(2);
+  if (W <= 860) $('#scrim').style.opacity = clamp(LAST - p, 0, 1);
+  else $('#aura').style.opacity = (1 - away * .6).toFixed(2);
+  if (!reduce) $('#bg').style.transform = `scale(1.08) translate3d(${-mouse.nx * 14}px,${-p / LAST * 2.5}vh,0)`;
+}
+function frame(time) {
+  const dt = lastTime ? clamp((time - lastTime) / 16.67, .4, 2.6) : 1; lastTime = time;
+  tick(dt, forced === null ? scrollY : forced * chapterH);
+  requestAnimationFrame(frame);
+}
+function measure() { chapterH = $('#ch0').offsetHeight || innerHeight }
+addEventListener('resize', () => { measure(); if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; size() } });
+(document.fonts ? document.fonts.load('700 150px Geologica').catch(() => { }) : Promise.resolve()).then(() => {
+  measure(); lastW = innerWidth; lastH = innerHeight; size(); org.sampleWord();
+  if (params.get('pick')) { params.get('pick').split(',').forEach(id => chosen.set(id, new Set())); render() }
+  if (params.get('say')) liveWord = params.get('say').toUpperCase();
+  if (forced !== null) {
+    /* для проверочных снимков: сдвигаем страницу и считаем несколько кадров вперёд */
+    const move = () => { measure(); $('#main').style.marginTop = `${-forced * chapterH}px` }; move(); addEventListener('resize', move);
+    for (let k = 0; k < 3; k++) tick(60, forced * chapterH);
+  } else {
+    /* формы считаются заранее по одной, пока страница свободна */
+    const queue = PAGES.map(p => p.shape);
+    const next = () => { const s = queue.shift(); if (!s) return; org.warm(s); setTimeout(next, 90) };
+    setTimeout(next, 250);
+  }
+  if (!org.webgl) $('#c').insertAdjacentHTML('afterend', '<p style="position:fixed;right:16px;bottom:16px;z-index:6;color:#a9b4da;font-size:14px">Этот браузер не показывает анимацию организма.</p>');
+  /* замер для проверки: сколько миллисекунд уходит на один кадр */
+  window.__bench = (n = 90) => { const y = chapterH * 2; const t0 = performance.now(); for (let k = 0; k < n; k++) tick(1, y); org.finish(); const ms = (performance.now() - t0) / n; pos = null; tick(1, scrollY); return { msPerFrame: +ms.toFixed(2), bots: org.count, webgl: org.webgl } };
+  /* для проверки: сразу показать экран с нужным номером */
+  window.__show = n => { pos = null; for (let k = 0; k < 3; k++) tick(60, n * chapterH) };
+  window.__ready = true; requestAnimationFrame(frame);
+});
+})();
+</script>
+</body>
+</html>
