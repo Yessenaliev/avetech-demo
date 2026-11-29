@@ -34,7 +34,6 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid rgb(var(--acc));outline-offset:4px}
 main{position:relative;z-index:2;pointer-events:none}
 .ch{height:132vh;height:132svh}
-
 /* экран: слева крупный текст, в середине организм, справа возможности */
 .scene{position:fixed;inset:0;height:100vh;height:100svh;visibility:hidden}
 .txt{position:absolute;left:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);width:min(470px,34vw);text-shadow:0 2px 24px rgba(6,10,28,.95)}
@@ -106,6 +105,7 @@ footer{color:var(--mute);font-size:14px;margin-top:48px}
 
 @media (max-width:860px){
   body{font-size:16px}
+  .ch{height:105vh;height:105svh}
   .scrim{display:block}
   .shade{background:linear-gradient(rgba(6,10,28,.55),rgba(6,10,28,.82))}
   .aura{left:50%;top:28%}
@@ -282,11 +282,26 @@ function scene(i) {
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = v => v * v * (3 - 2 * v);
 const at = params.get('at'), forced = at === null ? null : +at;
+/* На телефоне показ всегда доходит до целого раздела, где бы ни остановился палец: без размытого текста и полуформы.
+   Сама прокрутка остаётся обычной. Короткого свайпа хватает, чтобы перейти дальше. */
+let rest = null, far = 0, way = 1;
+function settle(t) {
+  if (W > 860 || reduce || forced !== null) { rest = null; return t }
+  if (rest === null) { rest = Math.round(t); far = t; way = 1 }
+  /* раздел меняется, только пока страница движется. Разворот засчитывается после заметного хода назад: дрожь пальца не откатывает показ */
+  if ((t - far) * way > .001) far = t;
+  else if ((far - t) * way > .12) { way = -way; far = t }
+  else return rest;
+  /* в конструктор переключаемся позже: к этому моменту он уже показался снизу */
+  if (way > 0) { if (t > rest + (rest === LAST - 1 ? .65 : .17)) rest = Math.min(LAST, Math.max(rest + 1, Math.floor(t - .17) + 1)) }
+  else if (t < rest - .17) rest = Math.max(0, Math.min(rest - 1, Math.ceil(t + .17) - 1));
+  return rest;
+}
 /* показ догоняет прокрутку мягко: с разгоном и торможением, без рывков колеса мыши */
 let pos = null, vel = 0;
 function follow(target, dt) {
   if (pos === null || reduce || forced !== null) { pos = target; vel = 0; return }
-  const k = .115, h = dt / 3;
+  const k = W <= 860 ? .085 : .115, h = dt / 3;
   for (let s = 0; s < 3; s++) { vel += (k * k * (target - pos) - 2 * k * vel) * h; pos += vel * h }
 }
 const scenes = $$('.ch .scene').map(el => ({ el, words: [...el.querySelectorAll('.w')], fx: [...el.querySelectorAll('.fx')], pods: [...el.querySelectorAll('.pod')], on: null }));
@@ -299,7 +314,8 @@ function show(el, inn, out, dx, dy) {
   el._key = key; el._o = o;
   el.style.opacity = o.toFixed(3);
   el.style.transform = reduce ? '' : `translate3d(${(((1 - a) - b) * dx).toFixed(1)}px,${(((1 - a) - b) * dy).toFixed(1)}px,0)`;
-  el.style.filter = reduce || soft < .02 ? '' : `blur(${(soft * 11).toFixed(1)}px)`;
+  /* на телефоне размытие не используется: оно тяжёлое для слабых моделей */
+  el.style.filter = reduce || soft < .02 || W <= 860 ? '' : `blur(${(soft * 11).toFixed(1)}px)`;
   return o;
 }
 function drawScenes(p) {
@@ -334,7 +350,7 @@ const dockName = $('#dock span'), dockLine = $('#dock i'), root = document.docum
 let lastTone = '';
 function tick(dt, scrollPos) {
   const raw = scrollPos / chapterH;
-  follow(clamp(raw, 0, LAST), dt);
+  follow(settle(clamp(raw, 0, LAST)), dt);
   const p = clamp(pos, 0, LAST), i = Math.min(Math.floor(p), LAST - 1), f = p - i, mix = clamp((f - .1) / .8, 0, 1);
   const past = Math.max(0, raw - LAST) * chapterH;
   env.excite = Math.max(0, Math.min(1.4, env.excite + Math.abs(vel) * dt * 1.1) - .016 * dt);
@@ -389,8 +405,9 @@ addEventListener('resize', () => { measure(); if (innerWidth !== lastW || Math.a
   if (!org.webgl) $('#c').insertAdjacentHTML('afterend', '<p style="position:fixed;right:16px;bottom:16px;z-index:6;color:#a9b4da;font-size:14px">Этот браузер не показывает анимацию организма.</p>');
   /* замер для проверки: сколько миллисекунд уходит на один кадр */
   window.__bench = (n = 90) => { const y = chapterH * 2; const t0 = performance.now(); for (let k = 0; k < n; k++) tick(1, y); org.finish(); const ms = (performance.now() - t0) / n; pos = null; tick(1, scrollY); return { msPerFrame: +ms.toFixed(2), bots: org.count, webgl: org.webgl } };
+  window.__view = () => pos;
   /* для проверки: сразу показать экран с нужным номером */
-  window.__show = n => { pos = null; for (let k = 0; k < 3; k++) tick(60, n * chapterH) };
+  window.__show = n => { pos = null; rest = null; for (let k = 0; k < 3; k++) tick(60, n * chapterH) };
   window.__ready = true; requestAnimationFrame(frame);
 });
 })();
