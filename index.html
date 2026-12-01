@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>AveTech — цифровые решения для бизнеса и государства</title>
+<title>AveTech — цифровые решения для бизнеса и людей</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;500;700&display=swap">
 <style>
 :root{--night:#060a1c;--stone:#f4efe4;--mute:#a9b4da;--acc:255 198 92}
@@ -56,6 +56,8 @@ h2{font-size:clamp(32px,min(3.9vw,8vh),64px)}
 button.pod{cursor:pointer;pointer-events:auto}
 .node{position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:50%;border:1.5px solid rgb(var(--acc));box-shadow:0 0 14px 2px rgb(var(--acc)/.65),inset 0 0 6px rgb(var(--acc)/.7);transition:transform .3s,background .3s}
 .pod small{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:13px;font-weight:500;line-height:1;color:var(--mute);border-radius:99px;padding:7px 13px 7px 11px;background:rgba(10,16,42,.72);box-shadow:inset 0 0 0 1px rgba(244,239,228,.2);transition:color .25s,background .25s,box-shadow .25s}
+.pod b{display:block;font-weight:500}
+.pod .what{display:block;margin-top:3px;font-size:.82em;color:#c9d1f2}
 .pod small::before{content:"+";font-size:17px;line-height:.7;color:rgb(var(--acc))}
 .pod small::after{content:"В проект"}
 button.pod:hover .node{transform:scale(1.5)}
@@ -121,7 +123,8 @@ footer{color:var(--mute);font-size:14px;margin-top:48px}
   .pod small{display:none}
   .pod[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px rgb(var(--acc));background:rgb(var(--acc)/.22)}
   .pod br{display:none}
-  button.pod::after{content:"+";margin-left:9px;font-size:17px;line-height:0;font-weight:500;color:rgb(var(--acc))}
+  button.pod{padding-right:34px}
+  button.pod::after{content:"+";position:absolute;right:13px;top:17px;font-size:17px;line-height:0;font-weight:500;color:rgb(var(--acc))}
   button.pod[aria-pressed=true]::after{content:"✓";font-size:14px}
   .dock{display:none}
   .make{padding-top:38vh}
@@ -151,8 +154,8 @@ const params = new URLSearchParams(location.search);
 if (params.get('bg') === 'clean') document.documentElement.classList.add('clean');
 
 const PAGES = [
-  { shape: 'arch', nav: 'AveTech', h: 'Цифровые решения для бизнеса и государства', say: 'AveTech автоматизирует работу, разрабатывает приложения и сайты, внедряет искусственный интеллект и поставляет оборудование.', list: [] },
-  { shape: 'net', nav: 'Искусственный интеллект', dir: 'ai', h: 'Внедряем искусственный интеллект', say: 'Он берёт на себя повторяющуюся работу и помогает быстрее принимать решения.', list: ['Разбирает заявки, готовит проверки и отчёты', 'Отвечает по вашим документам и регламентам', 'Следит за стройкой и производством по видео'] },
+  { shape: 'arch', nav: 'AveTech', h: 'Цифровые решения для бизнеса и людей', say: 'AveTech автоматизирует работу, разрабатывает приложения и сайты, внедряет искусственный интеллект и поставляет оборудование.', list: [] },
+  { shape: 'net', nav: 'Искусственный интеллект', dir: 'ai', h: 'Внедряем искусственный интеллект', say: 'Он берёт на себя повторяющуюся работу и помогает быстрее принимать решения.', list: ['Разбор бизнес-процессов|Изучаем ваши процессы, автоматизируем и улучшаем их', 'Внедрение под вас|Внедряем решения по вашим требованиям и стандартам', 'Видеоконтроль|По камерам следит за работой сотрудников и всеми процессами, анализирует продуктивность'] },
   { shape: 'globe', nav: 'Государству и корпорациям', dir: 'enterprise', h: 'Строим системы для государства и крупных компаний', say: 'Для задач, где важны надёжность, безопасность и тысячи пользователей.', list: ['Порталы и информационные системы', 'Ситуационные центры и «умный город»', 'Кибербезопасность с первого дня проекта'] },
   { shape: 'app', nav: 'Разработка', dir: 'dev', h: 'Делаем приложения, сайты и платформы', say: 'От идеи до работающего продукта. После запуска поддерживаем и развиваем его.', list: ['Сервисы с личными кабинетами и оплатой', 'Приложения для iOS и Android', 'Сайты и лендинги'] },
   { shape: 'racks', nav: 'Инфраструктура', dir: 'infra', h: 'Поставляем оборудование и строим инфраструктуру', say: 'От одного кабинета до дата-центра: подбираем, поставляем, настраиваем и обслуживаем.', list: ['Серверы, хранение данных и сети', 'Дата-центры, энергетика и охлаждение', 'Рабочие места, залы и лаборатории под ключ'] },
@@ -167,7 +170,7 @@ const ACC = window.Organism.accent;
 const rgb = shape => ACC[shape].map(v => Math.round(v * 255)).join(' ');
 const words = s => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 
-$('#main').innerHTML = PAGES.map((p, i) => `<section class="ch" id="ch${i}"><div class="scene${i ? '' : ' hero'}"><div class="txt">${i ? `<h2>${words(p.h)}</h2>` : `<h1>${words(p.h)}</h1>`}<p class="say fx">${p.say}</p>${p.link ? '<a class="out fx" href="https://ai-qurylys.kz" target="_blank" rel="noopener">Открыть сайт ai-qurylys.kz</a>' : ''}${i ? '' : '<p class="cue fx"><i></i>Листайте вниз</p>'}</div>${p.list.length ? `<div class="pods">${p.list.map(x => p.dir ? `<button type="button" class="pod" data-dir="${p.dir}" data-t="${x}" aria-pressed="false"><i class="node"></i>${x}<br><small></small></button>` : `<div class="pod"><i class="node"></i>${x}</div>`).join('')}</div>` : ''}</div></section>`).join('') + `
+$('#main').innerHTML = PAGES.map((p, i) => `<section class="ch" id="ch${i}"><div class="scene${i ? '' : ' hero'}"><div class="txt">${i ? `<h2>${words(p.h)}</h2>` : `<h1>${words(p.h)}</h1>`}<p class="say fx">${p.say}</p>${p.link ? '<a class="out fx" href="https://ai-qurylys.kz" target="_blank" rel="noopener">Открыть сайт ai-qurylys.kz</a>' : ''}${i ? '' : '<p class="cue fx"><i></i>Листайте вниз</p>'}</div>${p.list.length ? `<div class="pods">${p.list.map(x => { const [t, d] = x.split('|'), body = d ? `<b>${t}</b><span class="what">${d}</span>` : `${t}<br>`; return p.dir ? `<button type="button" class="pod" data-dir="${p.dir}" data-t="${t}" aria-pressed="false"><i class="node"></i>${body}<small></small></button>` : `<div class="pod"><i class="node"></i>${t}</div>`; }).join('')}</div>` : ''}</div></section>`).join('') + `
 <section class="make" id="make">
   <h2>Расскажите, что нужно сделать</h2><p class="sub">Начните печатать, и организм наверху сложится в ваше слово. Нажмите «Подобрать», и он примет форму вашего проекта.</p>
   <form class="bar" id="cmd"><input id="q" aria-label="Ваша задача" placeholder="Например: приложение для клиентов" autocomplete="off"><button class="btn">Подобрать</button></form>
