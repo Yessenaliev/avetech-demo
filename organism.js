@@ -3,8 +3,8 @@
    рябь по телу, волна превращения, поток между формами, отросток к курсору. */
 window.Organism = (() => {
   const TAU = Math.PI * 2, PI = Math.PI;
-  const SHAPE_ID = { arch: 0, net: 1, globe: 2, app: 3, racks: 4, growth: 5, school: 6, orbit: 7, tower: 8, word: 9 };
-  const ACCENT = { arch: [1, .72, .28], net: [.28, .66, 1], globe: [1, .5, .42], app: [.2, .95, .8], racks: [.5, .62, 1], growth: [1, .48, .24], school: [1, .82, .45], orbit: [.72, .5, 1], tower: [.32, .72, 1], word: [1, .78, .36] };
+  const SHAPE_ID = { arch: 0, net: 1, globe: 2, app: 3, racks: 4, growth: 5, school: 6, orbit: 7, tower: 8, word: 9, farm: 10 };
+  const ACCENT = { arch: [1, .72, .28], net: [.28, .66, 1], globe: [1, .5, .42], app: [.2, .95, .8], racks: [.5, .62, 1], growth: [1, .48, .24], school: [1, .82, .45], orbit: [.72, .5, 1], tower: [.95, .38, .08], word: [1, .78, .36], farm: [.36, .86, .38] };
 
   /* ---------- формы: точки на поверхности с нормалями. part — номер подвижной детали ---------- */
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -61,6 +61,18 @@ window.Organism = (() => {
       return P;
     },
     orbit() { return [sphere(0, 0, 0, .3, 0, d => 1 + .07 * Math.sin(d[0] * 9) * Math.sin(d[1] * 9) * Math.sin(d[2] * 9)), torus(.7, .03, 1.25, .2, 1), torus(.86, .03, -.55, .75, 2), torus(1.03, .03, .35, -.5, 3), { a: .12, f: sphere(.7, 0, 0, .075, 1).f }, { a: .12, f: sphere(-.86, 0, 0, .075, 2).f }] },
+    farm() { /* два стеллажа гидропонной фермы: лотки, салат и лампы */
+      const P = [];
+      for (const cx of [-.56, .56]) {
+        for (const x of [-.46, .46]) for (const z of [-.28, .28]) P.push(box(cx + x, 0, z, .022, .98, .022));
+        for (const y of [-.4, .22, .84]) {
+          P.push(box(cx, y, 0, .48, .04, .3));
+          P.push(box(cx, y - .46, 0, .43, .014, .05, 2));
+          for (const x of [-.29, 0, .29]) for (const z of [-.13, .15]) P.push({ a: .13, f: sphere(cx + x, y - .13, z, .105, 1, d => 1 + .24 * Math.sin(d[0] * 9) * Math.sin(d[1] * 8 + 1) * Math.sin(d[2] * 9)).f });
+        }
+      }
+      return P;
+    },
     tower() { /* дом из этажей и башенный кран */
       const P = []; for (let f = 0; f < 6; f++) { const y = .84 - f * .27; P.push(box(.18, y, 0, .58, .028, .4, 0)); if (f < 5) for (const x of [-.34, .01, .35, .69]) for (const z of [-.34, .34]) P.push(box(x, y - .135, z, .028, .11, .028, 0)) }
       P.push(box(-.86, -.05, 0, .045, .96, .045), box(-.86, .9, 0, .2, .05, .2));
@@ -101,7 +113,7 @@ window.Organism = (() => {
   layout(location=5) in vec4 aPB; layout(location=6) in vec4 aNB; layout(location=7) in vec4 aCB;
   layout(location=8) in vec4 aSeed;
   uniform vec2 uRes; uniform float uT, uMix, uYaw, uPitch, uExcite, uBeat; uniform vec2 uMouse; uniform vec2 uShift;
-  uniform vec3 uPal[10];
+  uniform vec3 uPal[11];
   uniform vec2 uAnchor[3]; uniform vec3 uReach, uHot;
   out vec3 vN; out vec3 vAcc; out float vGlow; out float vDepth; out float vSeed;
   mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0, 0,c,s, 0,-s,c);}
@@ -123,6 +135,8 @@ window.Organism = (() => {
       mat3 B=rz(t.y)*rx(t.x), R=B*ry(uT*sp)*transpose(B); mat3 W=rx(sin(uT*.27+float(k))*.22); p=W*(R*p); n=W*(R*n); glow=.3+.45*pow(max(0.,sin(atan(p.z,p.x)*3.+uT*2.)),6.); }
     if(s==7 && k==0) p*=1.+sin(uT*2.1)*.045;
     if(s==9) glow=.2;
+    if(s==10 && k==1){ p.x+=sin(uT*1.3+p.y*7.+p.x*5.)*.008; glow=.42; }
+    if(s==10 && k==2) glow=.7+.25*sin(uT*1.7+p.y*4.);
     if(s==8 && k==1){ vec3 o=vec3(-.86,0.,0.); mat3 R=ry(sin(uT*.42)*.42); p=R*(p-o)+o; n=R*n; glow=.28; }
     if(s==8 && k==0){ float lvl=mod(uT*.45,2.4)-1.2; glow=exp(-pow((p.y+lvl)*9.,2.))*.9; }
     return glow;
