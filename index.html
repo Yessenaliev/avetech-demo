@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060a1c">
 <title>AveTech — цифровые решения для бизнеса и людей</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;500;700&display=swap">
 <style>
-:root{--night:#060a1c;--stone:#f4efe4;--mute:#a9b4da;--acc:255 198 92}
+:root{--night:#060a1c;--stone:#f4efe4;--mute:#a9b4da;--acc:255 198 92;
+  --deep:#060a1c;--deep55:rgba(6,10,28,.55);--deep82:rgba(6,10,28,.82);--deep90:rgba(6,10,28,.9);--deep95:rgba(6,10,28,.95);
+  --panel:#101736;--cell:#182149;--cell2:#222d60}
+/* панели и фон берут цвет нанороботов текущего раздела. Сила окраски: проценты ниже и прозрачность .tint */
+@supports (color:color-mix(in srgb,red 50%,blue)){:root{
+  --mute:color-mix(in srgb,rgb(var(--acc)) 13%,#b0b8d4);
+  --deep:color-mix(in srgb,rgb(var(--acc)) 5%,#060a1a);
+  --deep55:color-mix(in srgb,var(--deep) 55%,transparent);--deep82:color-mix(in srgb,var(--deep) 82%,transparent);--deep90:color-mix(in srgb,var(--deep) 90%,transparent);--deep95:color-mix(in srgb,var(--deep) 95%,transparent);
+  --panel:color-mix(in srgb,rgb(var(--acc)) 9%,#0f1531);--cell:color-mix(in srgb,rgb(var(--acc)) 13%,#161d41);--cell2:color-mix(in srgb,rgb(var(--acc)) 22%,#1c2550)}}
+.tint{position:fixed;inset:0;height:100lvh;pointer-events:none;background:rgb(var(--acc));mix-blend-mode:color;opacity:.26}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{background:var(--night)}
+html{background:var(--deep)}
 body{color:var(--stone);font:300 18px/1.55 Geologica,system-ui,sans-serif;overflow-x:hidden}
 .bg{position:fixed;inset:0;height:100lvh;background:url(night.jpg) 60% 100%/cover no-repeat;will-change:transform}
 .shade{position:fixed;inset:0;height:100lvh;background:linear-gradient(90deg,rgba(6,10,28,.95) 0%,rgba(6,10,28,.76) 40%,rgba(6,10,28,.52) 70%,rgba(6,10,28,.72) 100%),linear-gradient(rgba(6,10,28,.72),rgba(6,10,28,.4) 45%,rgba(6,10,28,.82))}
@@ -20,11 +30,39 @@ html.clean .shade{background:radial-gradient(70vmax 70vmax at 60% 45%,#182660,#0
 .aura{position:fixed;left:58%;top:50%;width:90vmin;height:90vmin;margin:-45vmin;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--acc)/.17),rgb(var(--acc)/0))}
 canvas#c{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block}
 .scrim{display:none;position:fixed;z-index:1;left:0;right:0;bottom:0;height:66vh;pointer-events:none;background:linear-gradient(rgba(6,10,28,0),rgba(6,10,28,.9) 34%,rgba(6,10,28,.97))}
-header{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;min-height:76px;padding:20px clamp(18px,5vw,72px);pointer-events:none}
+header{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:76px;padding:16px clamp(18px,5vw,72px);pointer-events:none;background:linear-gradient(var(--deep95) 55%,transparent)}
+/* меню: услуги одной группой, проекты и контакты рядом */
+.menu{display:flex;align-items:center;gap:4px}
+.item{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;cursor:pointer;pointer-events:auto;font-size:15.5px;font-weight:300;text-decoration:none;white-space:nowrap}
+.item:hover{background:rgba(244,239,228,.09)}
+.item.on,.item[aria-expanded=true]{font-weight:500;background:rgb(var(--acc)/.2);box-shadow:inset 0 0 0 1px rgb(var(--acc))}
+.item svg{transition:transform .25s}
+.item[aria-expanded=true] svg{transform:rotate(180deg)}
+.drop{position:absolute;top:70px;left:50%;width:min(700px,calc(100vw - 36px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;border-radius:22px;background:var(--panel);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 0 0 1px rgb(var(--acc)/.45);pointer-events:auto;max-height:calc(100vh - 86px);overflow:auto}
+.drop a{display:block;padding:13px 18px;border-radius:14px;background:var(--cell);text-decoration:none}
+.drop a:hover{background:var(--cell2)}
+.drop a.on{background:rgb(var(--acc)/.2)}
+.drop b{display:block;font-size:17px;font-weight:500}
+.drop span{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:#c3cbef}
+/* разделы на телефоне: лист снизу */
+.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:100%;max-height:calc(100% - 24px);margin:0;border:0;padding:0;border-radius:24px 24px 0 0;color:var(--stone);background:var(--panel);box-shadow:inset 0 1px 0 rgb(var(--acc)/.6);overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(3,5,14,.66)}
+.sheet>div{display:grid;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.grip{display:flex;justify-content:center;align-items:center;min-height:30px;border:0;background:none;cursor:pointer}
+.grip::before{content:"";width:46px;height:5px;border-radius:5px;background:rgb(var(--acc)/.6)}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cells a{display:flex;align-items:center;min-height:60px;padding:8px 14px;border-radius:14px;background:var(--cell);font-size:14.5px;line-height:1.3;text-decoration:none}
+.cells a.pr{color:#ffd27d;font-weight:500}
+.cells a.on{background:rgb(var(--acc)/.22);box-shadow:inset 0 0 0 1px rgb(var(--acc))}
+.sheet .cta{width:100%;min-height:52px}
+@media (orientation:landscape){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html:has(.sheet[open]){overflow:hidden}
 .logo{font-weight:700;letter-spacing:.34em;font-size:15px}
 .brand{display:grid;gap:3px}
-.draft{font-size:12px;color:var(--mute)}
-.count{display:flex;align-items:center;gap:10px;font-size:14.5px;border-radius:99px;padding:8px 18px;background:rgba(10,16,42,.7);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.5)}
+.draft{font-size:12px;color:var(--mute);white-space:nowrap}
+.tools{display:flex;align-items:center;gap:10px}
+.tools .cta{min-height:44px;padding:9px 18px;font-size:14.5px;white-space:nowrap}
+.count{display:flex;align-items:center;gap:10px;font-size:14.5px;border-radius:99px;padding:8px 18px;background:var(--panel);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.5)}
 .count i{width:8px;height:8px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 12px rgb(var(--acc))}
 .count b{font-weight:500}
 .count.bump{animation:bump .5s ease}
@@ -43,7 +81,16 @@ h1{font-size:clamp(40px,min(5.3vw,9.6vh),84px)}
 h2{font-size:clamp(32px,min(3.9vw,8vh),64px)}
 .w{display:inline-block;will-change:transform,opacity,filter}
 .say{margin-top:24px;font-size:clamp(17px,1.4vw,21px);line-height:1.62;color:#dfe4fb;max-width:38ch}
-.out{display:inline-block;margin-top:24px;pointer-events:auto;color:rgb(var(--acc));font-weight:500;text-underline-offset:6px}
+.eyebrow{margin-bottom:14px;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--acc))}
+.stage{margin-top:18px;display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:var(--stone);max-width:42ch}
+.stage::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--acc));box-shadow:0 0 12px rgb(var(--acc))}
+/* кнопки связи есть в каждом блоке */
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;cursor:pointer;pointer-events:auto;border-radius:99px;padding:12px 24px;font-size:16px;font-weight:500;line-height:1.25;text-align:center;text-decoration:none;text-shadow:none;color:var(--night);background:rgb(var(--acc))}
+.cta.alt{color:var(--stone);background:var(--panel);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.7)}
+.cta.wait{cursor:default;color:var(--mute);background:var(--panel);border:1px dashed rgba(244,239,228,.35)}
+.acts.off .cta{pointer-events:none}
+.acts.under,.mbar{display:none}
 .mark{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:clamp(24px,2.1vw,34px);font-weight:700;letter-spacing:-.01em;line-height:1}
 .mark svg{width:1.25em;height:1.4em;fill:currentColor;flex:none}
 .mark em{font-style:normal}
@@ -59,8 +106,12 @@ h2{font-size:clamp(32px,min(3.9vw,8vh),64px)}
 .pod{position:relative;display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0 2px 26px;font-weight:300;font-size:clamp(16px,1.18vw,20px);line-height:1.38;text-shadow:0 2px 18px #060a1c,0 0 6px #060a1c;will-change:transform,opacity,filter}
 .pods .pod:nth-child(odd){margin-left:-12px}
 button.pod{cursor:pointer;pointer-events:auto}
+a.pod{pointer-events:auto;text-decoration:none}
+.pod .state{display:block;margin-top:8px;font-size:.78em;color:var(--mute)}
+.pod .go{display:inline-block;margin-top:8px;font-size:.86em;font-weight:500;color:rgb(var(--acc))}
+a.pod:hover .node{transform:scale(1.5)}
 .node{position:absolute;left:0;top:.42em;width:11px;height:11px;border-radius:50%;border:1.5px solid rgb(var(--acc));box-shadow:0 0 14px 2px rgb(var(--acc)/.65),inset 0 0 6px rgb(var(--acc)/.7);transition:transform .3s,background .3s}
-.pod small{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:13px;font-weight:500;line-height:1;color:var(--mute);border-radius:99px;padding:7px 13px 7px 11px;background:rgba(10,16,42,.72);box-shadow:inset 0 0 0 1px rgba(244,239,228,.2);transition:color .25s,background .25s,box-shadow .25s}
+.pod small{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:13px;font-weight:500;line-height:1;color:var(--mute);border-radius:99px;padding:7px 13px 7px 11px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(244,239,228,.2);transition:color .25s,background .25s,box-shadow .25s}
 .pod b{display:block;font-weight:500}
 .pod .what{display:block;margin-top:3px;font-size:.82em;color:#c9d1f2}
 .pod small::before{content:"+";font-size:17px;line-height:.7;color:rgb(var(--acc))}
@@ -81,20 +132,20 @@ button.pod:hover small{color:var(--stone);box-shadow:inset 0 0 0 1px rgb(var(--a
 /* последний экран */
 .make{min-height:100vh;min-height:100svh;padding:48vh clamp(18px,5vw,72px) 48px;pointer-events:auto;text-align:center}
 .make .sub{color:#d6dcf6;max-width:64ch;margin:14px auto 30px}
-.bar{max-width:760px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:99px;background:rgba(10,16,42,.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.45),0 0 60px rgb(var(--acc)/.2);transition:box-shadow .35s}
+.bar{max-width:760px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:99px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.45),0 0 60px rgb(var(--acc)/.2);transition:box-shadow .35s}
 .bar:focus-within{box-shadow:inset 0 0 0 1.5px rgb(var(--acc)),0 0 90px rgb(var(--acc)/.36)}
 .bar input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 22px;font-size:clamp(17px,1.6vw,22px)}
 .btn{border:0;cursor:pointer;border-radius:99px;padding:15px 28px;font-weight:500;color:var(--night);background:rgb(var(--acc))}
 .hint{color:var(--mute);font-size:14.5px;margin:16px 0 14px;min-height:22px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:960px;margin:0 auto}
-.chip{cursor:pointer;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:11px 19px;font-size:15px;background:rgba(10,16,42,.66);box-shadow:inset 0 0 0 1px rgba(244,239,228,.22);transition:box-shadow .25s,background .25s}
+.chip{cursor:pointer;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:11px 19px;font-size:15px;background:var(--panel);box-shadow:inset 0 0 0 1px rgba(244,239,228,.22);transition:box-shadow .25s,background .25s}
 .chip i{width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 10px rgb(var(--c))}
 .chip:hover{box-shadow:inset 0 0 0 1px rgb(var(--c))}
 .chip[aria-pressed=true]{background:rgb(var(--c)/.24);box-shadow:inset 0 0 0 1.5px rgb(var(--c)),0 0 26px rgb(var(--c)/.35)}
 .plan{max-width:1160px;margin:46px auto 0;text-align:left}
 .plan h3{font-weight:200;font-size:clamp(27px,2.7vw,40px);letter-spacing:-.02em;text-align:center;margin-bottom:24px}
 .parts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.part{flex:1 1 280px;max-width:380px;border-radius:22px;padding:20px;background:linear-gradient(180deg,rgb(var(--c)/.17),rgba(10,16,42,.9) 58%);box-shadow:inset 0 1px 0 rgb(var(--c)/.85);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.part{flex:1 1 280px;max-width:380px;border-radius:22px;padding:20px;background:linear-gradient(180deg,rgb(var(--c)/.17),var(--panel) 58%);box-shadow:inset 0 1px 0 rgb(var(--c)/.85);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .part.fresh-no{animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 .part b{display:block;font-weight:500;font-size:18px}
@@ -110,47 +161,88 @@ button.pod:hover small{color:var(--stone);box-shadow:inset 0 0 0 1px rgb(var(--a
 .note{margin-top:12px;color:rgb(var(--acc));font-size:14.5px;min-height:20px}
 footer{color:var(--mute);font-size:14px;margin-top:48px}
 
-@media (max-width:860px){
+/* узкое окно компьютера: пункты меню плотнее */
+@media (min-width:861px) and (max-width:1120px){
+  header{padding-left:22px;padding-right:22px}
+  .logo{letter-spacing:.22em}
+  .item{padding:0 10px;font-size:14.5px}
+  .count span{font-size:0}.count b{font-size:14.5px}
+}
+/* невысокий экран ноутбука: блок целиком помещается под шапкой */
+@media (min-width:861px) and (min-height:521px) and (max-height:760px){
+  .eyebrow{margin-bottom:8px;font-size:12px}
+  .mark{margin-bottom:10px;font-size:24px}
+  .mark ~ h2{font-size:clamp(28px,min(3.1vw,6vh),48px)}
+  .say{margin-top:16px;font-size:16.5px;line-height:1.52;max-width:44ch}
+  .stage{margin-top:12px;font-size:14px}
+  .acts{margin-top:18px}
+  .cta{min-height:44px;padding:10px 20px;font-size:15px}
+}
+/* телефон: обычная прокрутка. Ничего не исчезает и не перескакивает: сверху организм, под ним весь блок целиком */
+@media (max-width:860px),(max-height:520px){
   body{font-size:16px}
-  .ch{height:105vh;height:105svh}
-  .scrim{display:block}
-  .shade{background:linear-gradient(rgba(6,10,28,.55),rgba(6,10,28,.82))}
+  header{min-height:60px;padding:12px 18px;background:linear-gradient(var(--deep) 80%,transparent)}
+  .menu,.drop,.tools .cta{display:none}
+  .shade{background:linear-gradient(var(--deep55),var(--deep82))}
   .aura{left:50%;top:28%}
-  .scene{display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 20px}
+  .ch{height:auto;min-height:100vh;min-height:100svh;display:flex}
+  .scene{position:static;height:auto;width:100%;visibility:visible!important;display:flex;flex-direction:column;padding:42vh 18px 34px;padding-top:42svh;background:linear-gradient(transparent calc(42svh - 52px),var(--deep90) calc(42svh + 8px),var(--deep90) calc(100% - 24px),transparent)}
+  .ch:first-child .scene{padding-bottom:104px}
+  /* на первом экране те же действия уже стоят в нижней панели: вступление остаётся чистым */
+  .ch:first-child .acts{display:none!important}
+  .w,.fx,.pod{opacity:1!important;transform:none!important;filter:none!important}
   .txt,.scene.hero .txt,.pods{position:static;transform:none;width:auto}
-  .say{margin-top:10px;font-size:15.5px;line-height:1.48}
+  .say{margin-top:12px;font-size:16.5px;line-height:1.5;max-width:52ch}
   h1{font-size:clamp(31px,9vw,48px)}h2{font-size:clamp(27px,7.8vw,40px)}
-  .cue{margin-top:18px}.out{margin-top:12px}.mark{margin-bottom:10px;font-size:21px}
-  .pods{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .cue{margin-top:20px}.mark{margin-bottom:10px;font-size:22px}.eyebrow{margin-bottom:10px;font-size:12px}
+  .stage{margin-top:14px;font-size:14.5px}
+  .pods{display:grid;gap:9px;margin-top:18px}
   .pods .pod:nth-child(odd){margin-left:0}
-  .pod{width:auto;max-width:100%;font-size:13.5px;line-height:1.3;border-radius:14px;padding:8px 13px 8px 30px;background:rgba(10,16,42,.82);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.4);text-shadow:none}
-  .pod .node{left:12px;top:12px;width:8px;height:8px}
+  .pod{width:100%;font-size:15.5px;line-height:1.35;border-radius:16px;padding:13px 46px 13px 36px;background:var(--panel);box-shadow:inset 0 0 0 1px rgb(var(--acc)/.4);text-shadow:none}
+  .pod .node{left:14px;top:18px;width:9px;height:9px}
   .pod small{display:none}
+  .pod .what{font-size:14px}
   .pod[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px rgb(var(--acc));background:rgb(var(--acc)/.22)}
   .pod br{display:none}
-  button.pod{padding-right:34px}
-  button.pod::after{content:"+";position:absolute;right:13px;top:17px;font-size:17px;line-height:0;font-weight:500;color:rgb(var(--acc))}
-  button.pod[aria-pressed=true]::after{content:"✓";font-size:14px}
-  .dock{display:none}
-  .make{padding-top:38vh}
+  div.pod,a.pod{padding-right:16px}
+  button.pod::after{content:"+";position:absolute;right:17px;top:23px;font-size:24px;line-height:0;font-weight:500;color:rgb(var(--acc))}
+  button.pod[aria-pressed=true]::after{content:"✓";font-size:17px}
+  .acts{margin-top:16px;flex-direction:column}
+  .acts.over{display:none}
+  .acts.under{display:flex}
+  .txt .acts.solo{display:flex}
+  .cta{width:100%;min-height:52px}
+  /* нижняя панель: связаться можно из любого места страницы */
+  .mbar{display:flex;gap:8px;position:fixed;z-index:6;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--deep);box-shadow:0 -1px 0 rgb(var(--acc)/.3);transition:transform .25s}
+  .mbar .cta{min-height:48px;padding:10px 12px;font-size:14.5px;white-space:nowrap}
+  .mbar .cta:not(.alt){flex:1;width:auto}
+  .mbar .cta.alt{flex:0 0 auto;width:auto;padding:10px 18px}
+  /* в конструкторе своя отправка: в панели остаются только разделы */
+  .mbar.solo [data-contact]{display:none}
+  .mbar.solo .cta.alt{flex:1}
+  body:has(#q:focus) .mbar{display:none}
+  .dock,.scrim{display:none}
+  .make{padding-top:38vh;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
   .bar{border-radius:22px;flex-wrap:wrap}
   .bar input{flex:1 1 100%;padding:12px 14px}
   .bar .btn{flex:1}
-  .chip{padding:9px 14px;font-size:14px}
+  .chip{padding:11px 15px;font-size:14.5px}
+  .tag{padding:9px 14px}
 }
-@media (max-width:860px) and (max-height:640px){.say{display:none}}
-@media (prefers-reduced-motion:reduce){.cue i::after,.count.bump,.part{animation:none}.cue i::after{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cue i::after,.count.bump,.part{animation:none}.cue i::after{opacity:1}.item svg{transition:none}}
 </style>
 </head>
 <body>
-<div class="bg" id="bg"></div><div class="shade"></div><div class="aura" id="aura"></div>
+<div class="bg" id="bg"></div><div class="shade"></div><div class="tint" aria-hidden="true"></div><div class="aura" id="aura"></div>
 <canvas id="c" aria-hidden="true"></canvas>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
-<header><span class="brand"><span class="logo">AVETECH</span><span class="draft">Черновик на согласовании</span></span><span class="count" id="count" role="status" hidden><i></i><span>В проекте: <b>0</b></span></span></header>
+<header><span class="brand"><span class="logo">AVETECH</span><span class="draft">Черновик на согласовании</span></span><nav class="menu" aria-label="Главное меню"><button type="button" class="item" id="svcBtn" aria-expanded="false" aria-controls="drop">Услуги<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><a class="item" href="#aiqurylys" data-go="aiqurylys">AIQurylys</a><a class="item" href="#greentech" data-go="greentech">GreenTech</a><a class="item" href="#make" data-go="make">Контакты</a></nav><div class="tools"><span class="count" id="count" role="status" hidden><i></i><span>В проекте: <b>0</b></span></span><a class="cta" href="#make" data-contact="here">Написать нам</a></div><div class="drop" id="drop" hidden></div></header>
 <main id="main"></main>
 <div class="dock" id="dock" aria-hidden="true"><span></span><div><i></i></div></div>
-<script src="content.js?v=10184eee"></script>
-<script src="organism.js?v=8c723517"></script>
+<nav class="mbar" id="mbar" aria-label="Быстрые действия"><button type="button" class="cta alt" id="sheetBtn" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Разделы</button><a class="cta" href="#make" data-contact="here">Написать нам</a></nav>
+<dialog class="sheet" id="sheet" aria-label="Разделы"><div><button type="button" class="grip" aria-label="Закрыть"></button><nav class="cells" id="cells"></nav><a class="cta" href="#make" data-contact="here">Написать нам</a></div></dialog>
+<script src="content.js?v=8d384c78"></script>
+<script src="organism.js?v=7666e2f1"></script>
 <script>
 (() => {
 const A = window.AV, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -160,14 +252,17 @@ if (params.get('bg') === 'clean') document.documentElement.classList.add('clean'
 
 const PAGES = [
   { shape: 'arch', nav: 'AveTech', h: 'Цифровые решения для бизнеса и людей', say: 'AveTech автоматизирует работу, разрабатывает приложения и сайты, внедряет искусственный интеллект и поставляет оборудование.', list: [] },
-  { shape: 'net', nav: 'Искусственный интеллект', dir: 'ai', h: 'Внедряем искусственный интеллект', say: 'Он берёт на себя повторяющуюся работу и помогает быстрее принимать решения.', list: ['Разбор бизнес-процессов|Изучаем ваши процессы, автоматизируем и улучшаем их', 'Внедрение под вас|Внедряем решения по вашим требованиям и стандартам', 'Видеоконтроль|По камерам следит за работой сотрудников и всеми процессами, анализирует продуктивность'] },
-  { shape: 'globe', nav: 'Крупным компаниям', dir: 'enterprise', h: 'Строим системы для крупных компаний', say: 'Для задач, где важны надёжность, безопасность и тысячи пользователей.', list: ['Порталы и информационные системы', 'Единая экосистема для вашего бизнеса', 'Кибербезопасность с первого дня проекта'] },
-  { shape: 'growth', nav: 'Стартапы', dir: 'ventures', h: 'Помогаем запускать новые продукты', say: 'Для основателей, инвесторов и компаний, которые открывают новое направление.', list: ['MVP-версия, которую можно показать клиентам', 'Берём на себя техническую часть и команду', 'Готовим демо и презентацию для инвесторов'] },
-  { shape: 'app', nav: 'Разработка', dir: 'dev', h: 'Делаем приложения, сайты и платформы', say: 'От идеи до работающего продукта. После запуска поддерживаем и развиваем его.', list: ['Сервисы с личными кабинетами и оплатой', 'Приложения для iOS и Android', 'Сайты и лендинги'] },
-  { shape: 'racks', nav: 'Инфраструктура', dir: 'infra', h: 'Поставляем оборудование и строим инфраструктуру', say: 'От одного кабинета до дата-центра: подбираем, поставляем, настраиваем и обслуживаем.', list: ['Переезд и установка серверов под ключ', 'Дата-центры, энергетика и охлаждение', 'Техобслуживание и улучшение действующей инфраструктуры'] },
-  { shape: 'orbit', nav: 'Лаборатория будущего', dir: 'lab', h: 'Исследуем и решаем большие задачи', say: 'Это направление открыто для партнёров из разных стран.', list: ['Города будущего, продовольствие и агротех', 'Энергия, вода и здоровье', 'Роботы и спутниковые данные'] },
-  { shape: 'tower', nav: 'AIQurylys', logo: 'aiq', h: 'Новый уровень управления строительством', say: A.aiq.line, list: ['Тендеры|Подбирает тендеры под вашу компанию, разбирает требования и помогает оценить выгоду участия', 'Себестоимость по проекту|Анализирует PDF и AutoCAD, считает объёмы и стоимость, выгружает расчёт в Excel, Word и PDF', 'Контроль строительства|График работ, задачи прорабам и финансы проекта: на сайте и в Telegram'], link: true },
-  { shape: 'farm', nav: 'GreenTech', logo: 'gt', h: 'Цифровое управление тепличной фермой', say: 'Приложение GreenTech объединяет ферму и работу команды. Контроль и сбор данных идут через камеры и датчики. Сейчас это демо-версия с условными данными.', list: ['3D-ферма|Помещения и стеллажи на объёмной схеме', 'Задачи и журнал|Работа специалистов, замеры и действия в одном месте', 'Раствор и диагностика|Расчёт рецептуры раствора и разбор отклонений'] }
+  { shape: 'net', nav: 'Искусственный интеллект', dir: 'ai', sub: 'Берёт на себя повторяющуюся работу', h: 'Внедряем искусственный интеллект', say: 'Он берёт на себя повторяющуюся работу и помогает быстрее принимать решения.', list: ['Разбор бизнес-процессов|Изучаем ваши процессы, автоматизируем и улучшаем их', 'Внедрение под вас|Внедряем решения по вашим требованиям и стандартам', 'Контроль производства|Камеры помогают видеть ход работ: где задержка, простой или риск для качества и безопасности'] },
+  { shape: 'globe', nav: 'Крупным компаниям', dir: 'enterprise', sub: 'Порталы, экосистема, безопасность', h: 'Строим системы для крупных компаний', say: 'Для задач, где важны надёжность, безопасность и тысячи пользователей.', list: ['Порталы и информационные системы', 'Единая экосистема для вашего бизнеса', 'Кибербезопасность с первого дня проекта'] },
+  { shape: 'growth', nav: 'Стартапы', dir: 'ventures', sub: 'Первая версия и техническая команда', h: 'Помогаем запускать новые продукты', say: 'Для основателей, инвесторов и компаний, которые открывают новое направление.', list: ['MVP-версия, которую можно показать клиентам', 'Берём на себя техническую часть и команду', 'Готовим демо и презентацию для инвесторов'] },
+  { shape: 'app', nav: 'Разработка', dir: 'dev', sub: 'Приложения, сайты и платформы', h: 'Делаем приложения, сайты и платформы', say: 'От идеи до работающего продукта. После запуска поддерживаем и развиваем его.', list: ['Сервисы с личными кабинетами и оплатой', 'Приложения для iOS и Android', 'Сайты и лендинги'] },
+  { shape: 'racks', nav: 'Инфраструктура', dir: 'infra', sub: 'Оборудование и дата-центры', h: 'Поставляем оборудование и строим инфраструктуру', say: 'От одного кабинета до дата-центра: подбираем, поставляем, настраиваем и обслуживаем.', list: ['Переезд и установка серверов под ключ', 'Дата-центры, энергетика и охлаждение', 'Техобслуживание и улучшение действующей инфраструктуры'] },
+  { shape: 'orbit', nav: 'Лаборатория будущего', dir: 'lab', sub: 'Большие задачи вместе с партнёрами', h: 'Исследуем и решаем большие задачи', say: 'Это направление открыто для партнёров из разных стран.', list: ['Города будущего, продовольствие и агротех', 'Энергия, вода и здоровье', 'Роботы и спутниковые данные'] },
+  { shape: 'arch', id: 'projects', nav: 'Наши проекты', eyebrow: 'Наши проекты', h: 'Что мы уже делаем', say: 'Два наших продукта: на них видно, как мы работаем. Сайт AIQurylys можно открыть прямо сейчас.', ask: 'Хочу узнать о ваших проектах.', list: [], cards: [
+    { t: 'AIQurylys', d: 'Платформа для строительства', state: 'Сайт открыт, продукт развивается', go: 'Открыть сайт ai-qurylys.kz →', href: 'https://ai-qurylys.kz' },
+    { t: 'GreenTech', d: 'Приложение для тепличной фермы', state: 'Демо-версия, данные условные', go: 'Как это работает ↓', to: 'greentech' }] },
+  { shape: 'tower', id: 'aiqurylys', nav: 'AIQurylys', logo: 'aiq', eyebrow: 'Наши проекты', h: 'Платформа для управления строительством', say: A.aiq.line, stage: 'Стадия: сайт открыт, продукт развивается.', list: ['Тендеры|Подбирает тендеры под вашу компанию, разбирает требования и помогает оценить выгоду участия', 'Себестоимость по проекту|Анализирует PDF и AutoCAD, считает объёмы и стоимость, выгружает расчёт в Excel, Word и PDF', 'Контроль строительства|График работ, задачи прорабам и финансы проекта: на сайте и в Telegram'], link: { href: 'https://ai-qurylys.kz', text: 'Открыть ai-qurylys.kz' } },
+  { shape: 'farm', id: 'greentech', nav: 'GreenTech', logo: 'gt', eyebrow: 'Наши проекты', h: 'Цифровое управление тепличной фермой', say: 'Приложение собирает в одном месте данные с датчиков и камер, задачи команды и журнал фермы.', stage: 'Стадия: демо-версия, данные в ней условные.', list: ['3D-ферма|Помещения и стеллажи на объёмной схеме', 'Задачи и журнал|Работа специалистов, замеры и действия в одном месте', 'Раствор и диагностика|Расчёт рецептуры раствора и разбор отклонений'], demo: true, label: 'Попросить демо', ask: 'Хочу посмотреть демо GreenTech.' }
 ];
 const LAST = PAGES.length;                 /* последний экран: конструктор */
 const DIR_SHAPE = { ai: 'net', enterprise: 'globe', dev: 'app', infra: 'racks', ventures: 'growth', lab: 'orbit' };
@@ -178,8 +273,35 @@ const LOGOS = {
 const ACC = window.Organism.accent;
 const rgb = shape => ACC[shape].map(v => Math.round(v * 255)).join(' ');
 const words = s => s.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+const PHONE = matchMedia('(max-width:860px),(max-height:520px)');
+const out = 'target="_blank" rel="noopener"';
+/* кнопки одного блока: связь есть везде, у проектов ещё и переход к самому проекту */
+function acts(p, i, cls) {
+  let first = '';
+  if (p.link) first = `<a class="cta" href="${p.link.href}" ${out}>${p.link.text} →</a>`;
+  /* нейтрального адреса демо GreenTech пока нет: когда появится, вписать в content.js, поле greentechDemo */
+  if (p.demo) first = A.greentechDemo ? `<a class="cta" href="${A.greentechDemo}" ${out}>Открыть демо (данные условные) →</a>` : '<span class="cta wait">Демо: ссылка готовится</span>';
+  const label = p.label || 'Написать нам';
+  const second = i ? '' : '<a class="cta alt" href="#projects" data-go="projects">Наши проекты</a>';
+  return `<div class="acts fx ${cls}">${first}<a class="cta${p.link || (p.demo && A.greentechDemo) ? ' alt' : ''}" href="#make" data-contact="${i}">${label}</a>${second}</div>`;
+}
+function card(c) {
+  const body = `<i class="node"></i><b>${c.t}</b><span class="what">${c.d}</span><span class="state">${c.state}</span><span class="go">${c.go}</span>`;
+  return c.href ? `<a class="pod" href="${c.href}" ${out}>${body}</a>` : `<a class="pod" href="#${c.to}" data-go="${c.to}">${body}</a>`;
+}
+function pods(p) {
+  if (p.cards) return `<div class="pods">${p.cards.map(card).join('')}</div>`;
+  if (!p.list.length) return '';
+  return `<div class="pods">${p.list.map(x => { const [t, d] = x.split('|'), body = d ? `<b>${t}</b><span class="what">${d}</span>` : `${t}<br>`; return p.dir ? `<button type="button" class="pod" data-dir="${p.dir}" data-t="${t}" aria-pressed="false"><i class="node"></i>${body}<small></small></button>` : `<div class="pod"><i class="node"></i>${d ? body : t}</div>`; }).join('')}</div>`;
+}
+/* на телефоне кнопки стоят после пунктов блока, на компьютере под текстом слева */
+function chapter(p, i) {
+  const list = pods(p), head = i ? `<h2>${words(p.h)}</h2>` : `<h1>${words(p.h)}</h1>`;
+  const text = `${p.eyebrow ? `<p class="eyebrow fx">${p.eyebrow}</p>` : ''}${p.logo ? `<p class="mark ${p.logo} fx">${LOGOS[p.logo]}</p>` : ''}${head}<p class="say fx">${p.say}</p>${p.stage ? `<p class="stage fx">${p.stage}</p>` : ''}${acts(p, i, list ? 'over' : 'solo')}${i ? '' : '<p class="cue fx"><i></i>Листайте вниз</p>'}`;
+  return `<section class="ch" id="ch${i}"${p.id ? ` data-id="${p.id}"` : ''}><div class="scene${i ? '' : ' hero'}"><div class="txt">${text}</div>${list}${list ? acts(p, i, 'under') : ''}</div></section>`;
+}
 
-$('#main').innerHTML = PAGES.map((p, i) => `<section class="ch" id="ch${i}"><div class="scene${i ? '' : ' hero'}"><div class="txt">${p.logo ? `<p class="mark ${p.logo} fx">${LOGOS[p.logo]}</p>` : ''}${i ? `<h2>${words(p.h)}</h2>` : `<h1>${words(p.h)}</h1>`}<p class="say fx">${p.say}</p>${p.link ? '<a class="out fx" href="https://ai-qurylys.kz" target="_blank" rel="noopener">Открыть сайт ai-qurylys.kz</a>' : ''}${i ? '' : '<p class="cue fx"><i></i>Листайте вниз</p>'}</div>${p.list.length ? `<div class="pods">${p.list.map(x => { const [t, d] = x.split('|'), body = d ? `<b>${t}</b><span class="what">${d}</span>` : `${t}<br>`; return p.dir ? `<button type="button" class="pod" data-dir="${p.dir}" data-t="${t}" aria-pressed="false"><i class="node"></i>${body}<small></small></button>` : `<div class="pod"><i class="node"></i>${d ? body : t}</div>`; }).join('')}</div>` : ''}</div></section>`).join('') + `
+$('#main').innerHTML = PAGES.map(chapter).join('') + `
 <section class="make" id="make">
   <h2>Расскажите, что нужно сделать</h2><p class="sub">Начните печатать, и организм наверху сложится в ваше слово. Нажмите «Подобрать», и он примет форму вашего проекта.</p>
   <form class="bar" id="cmd"><input id="q" aria-label="Ваша задача" placeholder="Например: приложение для клиентов" autocomplete="off"><button class="btn">Подобрать</button></form>
@@ -260,7 +382,60 @@ function updateSend() {
   const n = waNumber(), url = n ? `https://wa.me/${n}?text=${encodeURIComponent(requestText())}` : '';
   for (const el of [$('#send'), $('#direct')]) url ? el.setAttribute('href', url) : el.removeAttribute('href');
   $('#directBox').hidden = !n || !$('#plan').hidden;
+  updateContacts();
 }
+/* кнопки связи: сразу открывают WhatsApp с названием блока. Пока номера нет, ведут в конструктор и честно об этом пишут */
+const pageOf = el => el.dataset.contact === 'here' ? Math.max(0, shown) : +el.dataset.contact;
+function contactText(i) {
+  const p = PAGES[i], rest = requestText().split('\n').slice(1);
+  const ask = !p || !i ? 'Хочу обсудить задачу.' : p.ask || `Хочу разобрать подробнее раздел «${p.nav}».`;
+  return ['Здравствуйте! Пишу с сайта AveTech.', ask, ...rest].join('\n');
+}
+function updateContacts() {
+  const n = waNumber();
+  for (const el of $$('[data-contact]')) {
+    el.setAttribute('href', n ? `https://wa.me/${n}?text=${encodeURIComponent(contactText(pageOf(el)))}` : '#make');
+    if (n) { el.target = '_blank'; el.rel = 'noopener' }
+  }
+}
+/* ---------- меню разделов ---------- */
+const keyOfPage = p => p.dir || p.id;
+const services = PAGES.filter(p => p.dir);
+$('#drop').innerHTML = services.map(p => `<a href="#make" data-go="${p.dir}"><b>${p.nav}</b><span>${p.sub}</span></a>`).join('');
+$('#cells').innerHTML = services.map(p => `<a href="#make" data-go="${p.dir}">${p.nav}</a>`).join('')
+  + ['aiqurylys', 'greentech'].map(id => `<a class="pr" href="#make" data-go="${id}">Проект ${PAGES.find(p => p.id === id).nav}</a>`).join('');
+function openDrop(on) { $('#drop').hidden = !on; $('#svcBtn').setAttribute('aria-expanded', on) }
+function closeMenus() { openDrop(false); if ($('#sheet').open) $('#sheet').close() }
+$('#svcBtn').addEventListener('click', () => openDrop($('#drop').hidden));
+$('#sheetBtn').addEventListener('click', () => $('#sheet').showModal());
+/* нажатие мимо листа или на полоску сверху закрывает его */
+$('#sheet').addEventListener('click', e => { if (e.target === $('#sheet') || e.target.closest('.grip')) $('#sheet').close() });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#drop').hidden) { openDrop(false); $('#svcBtn').focus() } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#drop,#svcBtn')) openDrop(false) });
+PHONE.addEventListener('change', closeMenus);
+/* в меню отмечено место, где человек сейчас находится */
+function markMenu() {
+  const p = PAGES[shown], key = p ? keyOfPage(p) : shown === LAST ? 'make' : '';
+  for (const el of $$('.menu [data-go], #drop [data-go], #cells [data-go]')) el.classList.toggle('on', el.dataset.go === key);
+  $('#svcBtn').classList.toggle('on', !!p?.dir);
+  const deep = ACC[p ? p.shape : 'word'].map((v, k) => Math.round(v * 255 * .05 + [6, 10, 26][k] * .95));
+  $('meta[name=theme-color]').content = '#' + deep.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+const topOf = i => PHONE.matches ? tops[i] : i * chapterH;
+function goTo(i) { scrollTo({ top: topOf(i), behavior: reduce ? 'auto' : 'smooth' }) }
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) { e.preventDefault(); closeMenus(); const key = go.dataset.go; goTo(key === 'make' ? LAST : PAGES.findIndex(p => keyOfPage(p) === key)); return }
+  const el = e.target.closest('[data-contact]');
+  if (!el) return;
+  closeMenus();
+  if (waNumber()) return;
+  e.preventDefault();
+  const dir = PAGES[pageOf(el)]?.dir;
+  if (dir && !chosen.has(dir)) { chosen.set(dir, new Set()); dropWord(); render() }
+  $('#hint').textContent = A.noIntake;
+  goTo(LAST);
+});
 $('#q').addEventListener('input', updateSend);
 $('#send').addEventListener('click', () => { excite(1.2); updateSend(); $('#note').textContent = waNumber() ? 'Открываем WhatsApp. Проверьте текст и отправьте его там.' : A.noIntake });
 $('#send').addEventListener('keydown', e => { if (!e.currentTarget.hasAttribute('href') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.currentTarget.click() } });
@@ -269,7 +444,7 @@ render();
 
 /* ---------- организм и прокрутка ---------- */
 const canvas = $('#c'), org = window.Organism(canvas, { reduce });
-let W = 0, H = 0, chapterH = 1, lastTime = 0, shown = -1, lastW = 0, lastH = 0;
+let W = 0, H = 0, chapterH = 1, tops = [], lastTime = 0, shown = -1, lastW = 0, lastH = 0;
 const mouse = { x: -9999, y: -9999, nx: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.nx = e.clientX / innerWidth - .5 }, { passive: true });
 addEventListener('pointerup', e => { if (e.pointerType === 'touch') mouse.x = mouse.y = -9999 });
@@ -277,11 +452,11 @@ document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999 });
 function size() { W = innerWidth; H = canvas.clientHeight; org.resize(W, H) }
 /* где на экране стоит организм на каждом экране страницы */
 function scene(i) {
-  const phone = W <= 860;
+  const phone = PHONE.matches;
   if (i < LAST) {
-    if (phone) { const tall = PAGES[i].list.length > 0; return [{ shape: PAGES[i].shape, cx: W * .5, cy: H * (tall ? .25 : .28), scale: Math.min(W * .31, H * (tall ? .15 : .175)) }] }
+    if (phone) return [{ shape: PAGES[i].shape, cx: W * .5, cy: H * (W > H ? .3 : .245), scale: Math.min(W * .31, H * (W > H ? .17 : .133)) }];
     /* где есть возможности справа, фигура встаёт строго между заголовком и ими и не заезжает под текст */
-    if (PAGES[i].list.length) {
+    if (PAGES[i].list.length || PAGES[i].cards) {
       const sc = $('#ch' + i), txt = sc.querySelector('.txt'), pods = sc.querySelector('.pods'), shape = PAGES[i].shape;
       const from = txt.offsetLeft + txt.offsetWidth + 14;
       const to = pods.offsetLeft - 12 - 34, half = shape === 'tower' ? 1.2 : 1.18, lean = shape === 'tower' ? .28 : 0;
@@ -302,26 +477,14 @@ function scene(i) {
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = v => v * v * (3 - 2 * v);
 const at = params.get('at'), forced = at === null ? null : +at;
-/* На телефоне показ всегда доходит до целого раздела, где бы ни остановился палец: без размытого текста и полуформы.
-   Сама прокрутка остаётся обычной. Короткого свайпа хватает, чтобы перейти дальше. */
-let rest = null, far = 0, way = 1;
-function settle(t) {
-  if (W > 860 || reduce || forced !== null) { rest = null; return t }
-  if (rest === null) { rest = Math.round(t); far = t; way = 1 }
-  /* раздел меняется, только пока страница движется. Разворот засчитывается после заметного хода назад: дрожь пальца не откатывает показ */
-  if ((t - far) * way > .001) far = t;
-  else if ((far - t) * way > .12) { way = -way; far = t }
-  else return rest;
-  /* в конструктор переключаемся позже: к этому моменту он уже показался снизу */
-  if (way > 0) { if (t > rest + (rest === LAST - 1 ? .65 : .17)) rest = Math.min(LAST, Math.max(rest + 1, Math.floor(t - .17) + 1)) }
-  else if (t < rest - .17) rest = Math.max(0, Math.min(rest - 1, Math.ceil(t + .17) - 1));
-  return rest;
-}
+/* на телефоне блоки разной высоты: фигура меняется, когда следующий блок дошёл до середины экрана,
+   и превращение всегда доигрывает до конца, где бы ни остановился палец */
+function phoneStep(y) { let i = 0; while (i < LAST && y >= tops[i + 1] - H * .5) i++; return i }
 /* показ догоняет прокрутку мягко: с разгоном и торможением, без рывков колеса мыши */
 let pos = null, vel = 0;
 function follow(target, dt) {
   if (pos === null || reduce || forced !== null) { pos = target; vel = 0; return }
-  const k = W <= 860 ? .085 : .115, h = dt / 3;
+  const k = PHONE.matches ? .085 : .115, h = dt / 3;
   for (let s = 0; s < 3; s++) { vel += (k * k * (target - pos) - 2 * k * vel) * h; pos += vel * h }
 }
 const scenes = $$('.ch .scene').map(el => ({ el, words: [...el.querySelectorAll('.w')], fx: [...el.querySelectorAll('.fx')], pods: [...el.querySelectorAll('.pod')], on: null }));
@@ -334,28 +497,32 @@ function show(el, inn, out, dx, dy) {
   el._key = key; el._o = o;
   el.style.opacity = o.toFixed(3);
   el.style.transform = reduce ? '' : `translate3d(${(((1 - a) - b) * dx).toFixed(1)}px,${(((1 - a) - b) * dy).toFixed(1)}px,0)`;
-  /* на телефоне размытие не используется: оно тяжёлое для слабых моделей */
-  el.style.filter = reduce || soft < .02 || W <= 860 ? '' : `blur(${(soft * 11).toFixed(1)}px)`;
+  el.style.filter = reduce || soft < .02 ? '' : `blur(${(soft * 11).toFixed(1)}px)`;
   return o;
 }
 function drawScenes(p) {
   const reach = [0, 0, 0]; let anchorsOf = null;
-  const near = Math.round(p), phone = W <= 860;
+  if (PHONE.matches) return { reach, active: null };
+  const near = Math.round(p);
   scenes.forEach((s, k) => {
     const d = p - k, on = Math.abs(d) < .56;
     if (on !== s.on) { s.on = on; s.el.style.visibility = on ? 'visible' : 'hidden' }
     if (!on) return;
     const n = s.words.length;
     s.words.forEach((w, j) => { const g = n > 1 ? j / (n - 1) * .13 : 0; show(w, (d + .53 - g) / .25, (d - .13 - g) / .25, 0, 38) });
-    s.fx.forEach((el, j) => show(el, (d + .43 - j * .04) / .27, (d - .2 - j * .02) / .27, 0, 28));
+    s.fx.forEach((el, j) => {
+      const o = show(el, (d + .43 - j * .04) / .27, (d - .2 - j * .02) / .27, 0, 28);
+      /* почти невидимые кнопки не должны перехватывать нажатия */
+      if (el.classList.contains('acts')) el.classList.toggle('off', o < .6);
+    });
     s.pods.forEach((el, j) => {
-      const o = show(el, (d + .44 - j * .07) / .28, (d - .17 - j * .04) / .27, phone ? 0 : 70, phone ? 22 : 0);
+      const o = show(el, (d + .44 - j * .07) / .28, (d - .17 - j * .04) / .27, 70, 0);
       el.style.pointerEvents = o > .6 ? '' : 'none';
     });
     if (k === near && s.pods.length) anchorsOf = s;
   });
   /* концы потоков берутся прямо с точек на экране */
-  if (anchorsOf && !phone) {
+  if (anchorsOf) {
     const close = smooth(clamp((.34 - Math.abs(p - near)) / .24, 0, 1));
     anchorsOf.pods.forEach((el, j) => {
       /* координаты перечитываются, только когда пункт сдвинулся или изменился размер окна */
@@ -369,10 +536,10 @@ function drawScenes(p) {
 const dockName = $('#dock span'), dockLine = $('#dock i'), root = document.documentElement.style;
 let lastTone = '';
 function tick(dt, scrollPos) {
-  const raw = scrollPos / chapterH;
-  follow(settle(clamp(raw, 0, LAST)), dt);
+  const phone = PHONE.matches && forced === null, raw = scrollPos / chapterH;
+  follow(phone ? phoneStep(scrollPos) : clamp(raw, 0, LAST), dt);
   const p = clamp(pos, 0, LAST), i = Math.min(Math.floor(p), LAST - 1), f = p - i, mix = clamp((f - .1) / .8, 0, 1);
-  const past = Math.max(0, raw - LAST) * chapterH;
+  const past = Math.max(0, scrollPos - (phone ? tops[LAST] : LAST * chapterH));
   env.excite = Math.max(0, Math.min(1.4, env.excite + Math.abs(vel) * dt * 1.1) - .016 * dt);
   env.tilt += (mouse.nx * .9 - env.tilt) * .04 * dt;
   env.mx = mouse.x; env.my = mouse.y;
@@ -395,10 +562,10 @@ function tick(dt, scrollPos) {
   const away = clamp((p - (LAST - 1)), 0, 1);
   dockLine.style.transform = `scaleX(${(p / LAST).toFixed(4)})`;
   $('#dock').style.opacity = (clamp(p * 1.6 - .2, 0, 1) * (1 - away)).toFixed(2);
-  if (near !== shown) { shown = near; dockName.textContent = near < LAST ? PAGES[near].nav : 'Ваш проект' }
+  if (near !== shown) { shown = near; dockName.textContent = near < LAST ? PAGES[near].nav : 'Ваш проект'; markMenu(); updateContacts() }
+  $('#mbar').classList.toggle('solo', near === LAST);
   dockName.style.opacity = clamp(1 - Math.abs(p - near) * 2.1, 0, 1).toFixed(2);
-  if (W <= 860) $('#scrim').style.opacity = clamp(LAST - p, 0, 1);
-  else $('#aura').style.opacity = (1 - away * .6).toFixed(2);
+  $('#aura').style.opacity = (1 - away * .6).toFixed(2);
   if (!reduce) $('#bg').style.transform = `scale(1.08) translate3d(${-mouse.nx * 14}px,${-p / LAST * 2.5}vh,0)`;
 }
 function frame(time) {
@@ -406,7 +573,7 @@ function frame(time) {
   tick(dt, forced === null ? scrollY : forced * chapterH);
   requestAnimationFrame(frame);
 }
-function measure() { chapterH = $('#ch0').offsetHeight || innerHeight }
+function measure() { chapterH = $('#ch0').offsetHeight || innerHeight; tops = [...$$('.ch'), $('#make')].map(el => el.offsetTop) }
 addEventListener('resize', () => { measure(); if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; size() } });
 (document.fonts ? document.fonts.load('700 150px Geologica').catch(() => { }) : Promise.resolve()).then(() => {
   measure(); lastW = innerWidth; lastH = innerHeight; size(); org.sampleWord();
@@ -424,10 +591,10 @@ addEventListener('resize', () => { measure(); if (innerWidth !== lastW || Math.a
   }
   if (!org.webgl) $('#c').insertAdjacentHTML('afterend', '<p style="position:fixed;right:16px;bottom:16px;z-index:6;color:#a9b4da;font-size:14px">Этот браузер не показывает анимацию организма.</p>');
   /* замер для проверки: сколько миллисекунд уходит на один кадр */
-  window.__bench = (n = 90) => { const y = chapterH * 2; const t0 = performance.now(); for (let k = 0; k < n; k++) tick(1, y); org.finish(); const ms = (performance.now() - t0) / n; pos = null; tick(1, scrollY); return { msPerFrame: +ms.toFixed(2), bots: org.count, webgl: org.webgl } };
+  window.__bench = (n = 90) => { const y = topOf(2); const t0 = performance.now(); for (let k = 0; k < n; k++) tick(1, y); org.finish(); const ms = (performance.now() - t0) / n; pos = null; tick(1, scrollY); return { msPerFrame: +ms.toFixed(2), bots: org.count, webgl: org.webgl } };
   window.__view = () => pos;
   /* для проверки: сразу показать экран с нужным номером */
-  window.__show = n => { pos = null; rest = null; for (let k = 0; k < 3; k++) tick(60, n * chapterH) };
+  window.__show = n => { measure(); pos = null; for (let k = 0; k < 3; k++) tick(60, topOf(n)) };
   window.__ready = true; requestAnimationFrame(frame);
 });
 })();

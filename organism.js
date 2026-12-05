@@ -266,7 +266,7 @@ window.Organism = (() => {
 
     function resize(w, h) {
       W = w; H = h; dpr = Math.min(window.devicePixelRatio || 1, 1.5); canvas.width = w * dpr; canvas.height = h * dpr; gl.viewport(0, 0, canvas.width, canvas.height);
-      const n = w <= 860 ? 9000 : 22000;
+      const n = w <= 860 || h <= 520 ? 9000 : 22000;
       if (n !== N) { N = n; cache.clear(); let s = 91; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; const data = new Float32Array(N * 4); for (let i = 0; i < data.length; i++) data[i] = r(); gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); attrib(8, 4, 16, 0, 1) }
       slot.a = slot.b = null;
     }
